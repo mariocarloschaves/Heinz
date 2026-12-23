@@ -2,6 +2,10 @@
 
 Een persoonlijke, Nederlandstalige kerstsite met de originele vijf minuten durende film (V2), filmstills en een automatisch fotoarchief.
 
+**Website:** [Heinz Plum — Opel GT](https://heinz-opel-gt-preview.vercel.app)
+
+**Publicatiestatus:** de website is live via Vercel. De automatische Git-koppeling wacht nog op toegang voor de Vercel GitHub-app tot deze repository. Zodra die koppeling actief is, worden nieuwe foto's automatisch gepubliceerd.
+
 ## Starten
 
 Vereist Node.js 20 of hoger. Geen externe runtime-dependencies.
