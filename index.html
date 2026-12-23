@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101210">
+  <meta name="description" content="Het persoonlijke Opel GT-project van Heinz Plum. Ontdek zijn gele Opel GT uit 1972, zijn film en zijn groeiende fotoarchief.">
+  <title>Heinz Plum — Opel GT 1972</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Direct naar de inhoud</a>
+  <header class="topbar" id="top">
+    <a class="brand" href="#top" aria-label="Heinz Plum, home"><span class="brand-monogram">HP<span></span></span><span class="brand-name">HEINZ PLUM<small>OPEL GT · 1972</small></span></a>
+    <button class="menu-toggle" aria-label="Open navigatie" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+    <nav id="nav" aria-label="Hoofdnavigatie"><a href="#verhaal">Het verhaal</a><a href="#film">De film</a><a href="#archief">Fotoarchief</a></nav>
+    <a class="header-cta" href="#film">Bekijk de film <span aria-hidden="true">▶</span></a>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="signal"></span> Een persoonlijke autogeschiedenis</p>
+        <h1 id="hero-title">OPEL<br><span class="headline-gt">GT<span class="headline-dot">.</span></span></h1>
+        <div class="year"><span class="year-line"></span> 1972</div>
+        <p class="hero-tagline">Passie in iedere kilometer.</p>
+        <p class="hero-description">Een klassieker. Een levensverhaal. Ontdek Heinz Plum en zijn bijzondere band met de gele Opel GT.</p>
+        <a class="button primary" href="#film"><span class="play-small" aria-hidden="true"></span> Ontdek zijn verhaal</a>
+      </div>
+      <figure class="hero-visual" id="hero-visual">
+        <div class="hero-image" id="hero-image"></div>
+        <div class="hero-shade"></div>
+        <span class="image-label">PERSOONLIJK PROJECT <span></span> FILMBEELD</span>
+        <figcaption class="hero-caption"><span>DE KLASSIEKER</span><strong>Opel GT, 1972</strong><small>Geel. Tijdloos. Onmiskenbaar.</small></figcaption>
+        <div class="corner-accent" aria-hidden="true"></div>
+      </figure>
+    </section>
+    <div class="spec-strip" aria-label="Over het project"><div><span>MODEL</span><strong>Opel GT</strong></div><div><span>BOUWJAAR</span><strong>1972</strong></div><div><span>PROJECT</span><strong>Een persoonlijke restauratie</strong></div></div>
+    <section class="story section" id="verhaal" aria-labelledby="story-title">
+      <div class="story-image reveal"><img src="assets/heinz.webp" alt="Filmbeeld van Heinz Plum in de werkplaats bij de gele Opel GT" width="1280" height="720" loading="lazy"><div class="frame-label">Heinz Plum <span>Uit de film</span></div></div>
+      <div class="story-copy reveal"><p class="eyebrow"><span class="signal"></span> De man achter de auto</p><h2 id="story-title">Een leven met<br>liefde voor techniek.</h2><p>Al meer dan veertig jaar zijn auto's een belangrijk onderdeel van Heinz' leven. Met vakmanschap, geduld en oog voor detail geeft hij machines een tweede leven.</p><p>Zijn gele Opel GT uit 1972 is meer dan een auto: een persoonlijke herinnering aan al die jaren waarin techniek, nieuwsgierigheid en plezier samenkwamen.</p><a class="text-link" href="#archief">Ontdek de details</a></div>
+    </section>
+    <section class="film section" id="film" aria-labelledby="film-title">
+      <div class="section-head reveal"><div><p class="eyebrow"><span class="signal"></span> Zijn verhaal in beeld</p><h2 id="film-title">De film.</h2></div><p class="section-summary">Vijf minuten over Heinz, zijn vakmanschap en zijn bijzondere Opel GT.</p></div>
+      <div class="film-frame reveal" id="film-frame">
+        <video id="documentary" controls playsinline preload="metadata" poster="assets/hero.webp" width="1280" height="720" aria-label="Documentaire over Heinz Plum"><source src="media/heinz-plum-film.mp4" type="video/mp4">Je browser ondersteunt deze video niet. <a href="media/heinz-plum-film.mp4">Download de film</a>.</video>
+        <button class="film-overlay" id="film-overlay" type="button" aria-label="Speel de documentaire af"><span class="large-play" aria-hidden="true"></span><span class="film-overlay-copy"><strong>Heinz Plum</strong><small>Een leven voor techniek</small></span><span class="duration">05:00</span></button>
+        <p class="video-error" id="video-error" hidden>De film kon niet worden afgespeeld. <a href="media/heinz-plum-film.mp4" download>Download de MP4.</a></p>
+      </div>
+      <div class="film-meta"><span>Documentaire · Nederlands · 5 minuten</span><a href="media/heinz-plum-film.mp4" download class="text-link">Download de film</a></div>
+    </section>
+    <section id="archief" class="archive section" aria-labelledby="archive-title">
+      <div class="section-head reveal"><div><p class="eyebrow"><span class="signal"></span> Een klassieker van dichtbij</p><h2 id="archive-title">De details.</h2></div><p class="section-summary">Van werkplaats tot open weg. Een selectie van de beelden uit Heinz' film.</p></div>
+      <div class="film-gallery reveal">
+        <button class="gallery-card wide" type="button" data-lightbox="assets/workshop.webp" data-caption="In de werkplaats · Filmbeeld"><img src="assets/workshop.webp" alt="Opel GT en Heinz in de werkplaats, uit de film" width="1280" height="720" loading="lazy"><span>In de werkplaats <small>Filmbeeld</small></span></button>
+        <button class="gallery-card" type="button" data-lightbox="assets/interior.webp" data-caption="Het interieur · Filmbeeld"><img src="assets/interior.webp" alt="Dashboard en stuur van de Opel GT, uit de film" width="1280" height="720" loading="lazy"><span>Het interieur <small>Filmbeeld</small></span></button>
+        <button class="gallery-card" type="button" data-lightbox="assets/engine.webp" data-caption="Onder de motorkap · Filmbeeld"><img src="assets/engine.webp" alt="Motorruimte van de gele Opel GT, uit de film" width="1280" height="720" loading="lazy"><span>Onder de motorkap <small>Filmbeeld</small></span></button>
+      </div>
+      <div class="photo-head reveal"><div><p class="eyebrow"><span class="signal"></span> Van Heinz zelf</p><h3>Mijn fotoarchief.</h3></div><span id="photo-count" class="photo-count" aria-live="polite">0 foto's</span></div>
+      <div class="owner-gallery" id="owner-gallery" aria-live="polite"></div>
+      <div class="empty-state" id="gallery-state"><div class="empty-icon" aria-hidden="true"><span></span><span></span></div><p>Hier groeit het persoonlijke fotoarchief van Heinz.</p><small>Binnenkort meer foto's van zijn Opel GT en restauratieprojecten.</small></div>
+    </section>
+  </main>
+  <footer class="footer"><a class="brand" href="#top"><span class="brand-monogram">HP<span></span></span><span class="brand-name">HEINZ PLUM<small>OPEL GT · 1972</small></span></a><p>Met liefde gemaakt. Een ode aan vakmanschap, herinneringen en de open weg.</p><div class="footer-end"><span>Een kerstcadeau van familie.</span><a href="#top" class="text-link">Naar boven</a></div></footer>
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption"><button type="button" id="lightbox-close" aria-label="Sluiten">×</button><button type="button" id="prev-photo" class="lightbox-nav prev" aria-label="Vorige afbeelding">‹</button><img id="lightbox-image" alt=""><button type="button" id="next-photo" class="lightbox-nav next" aria-label="Volgende afbeelding">›</button><p id="lightbox-caption"></p></dialog>
+</body>
+</html>
