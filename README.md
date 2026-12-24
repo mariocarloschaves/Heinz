@@ -4,7 +4,7 @@ Een persoonlijke, Nederlandstalige kerstsite met de originele vijf minuten duren
 
 **Website:** [Heinz Plum — Opel GT](https://heinz-opel-gt-preview.vercel.app)
 
-**Publicatiestatus:** de website is live via Vercel. De automatische Git-koppeling wacht nog op toegang voor de Vercel GitHub-app tot deze repository. Zodra die koppeling actief is, worden nieuwe foto's automatisch gepubliceerd.
+**Publicatiestatus:** de website is live via Vercel. De GitHub-repository is gekoppeld aan Vercel. Een nieuwe commit op `main` start automatisch een productiedeployment; dit is getest met een tijdelijke foto op 24 december 2026.
 
 ## Starten
 
@@ -19,10 +19,10 @@ De website staat in `dist`. De Vercel-configuratie bouwt `dist` automatisch bij 
 
 ## Publiceren via GitHub en Vercel
 
-1. Maak een afzonderlijke openbare GitHub-repository voor dit project; plaats alle bronbestanden inclusief `assets`, `media` en `photos` erin. Zet `main` als productiebranch.
-2. Importeer deze repository in Vercel. De instellingen uit `vercel.json` worden gebruikt, zodat de build na iedere commit opnieuw draait.
-3. Voeg Heinz toe als collaborator van uitsluitend deze website-repository. Hij kan in de GitHub-webinterface in `photos/` op **Add file → Upload files** klikken, de foto's kiezen en een commit maken.
-4. Het buildscript scant de fotomap automatisch. Nieuwe bestanden verschijnen na een geslaagde deployment in het fotoarchief. Alleen JPG/JPEG, PNG, WebP en AVIF tot 24 MiB worden gepubliceerd. Alle uploads naar de openbare repository zijn openbaar; deel alleen bestanden waarvoor toestemming bestaat.
+1. Voeg Heinz met zijn eigen GitHub-account als collaborator toe aan uitsluitend deze repository, als dat nog niet gebeurd is.
+2. Open de [fotomap](https://github.com/mariocarloschaves/Heinz/tree/main/photos) en klik op **Add file → Upload files**.
+3. Kies de foto's, controleer de bestandsnamen en klik op **Commit changes** (op de branch `main`).
+4. Vercel bouwt en publiceert de website automatisch. Nieuwe bestanden verschijnen na een geslaagde deployment in het fotoarchief. De bestandsnaam wordt automatisch de fotobeschrijving. Alleen JPG/JPEG, PNG, WebP en AVIF tot 24 MiB worden gepubliceerd. Alle uploads naar de openbare repository zijn openbaar; deel alleen bestanden waarvoor toestemming bestaat.
 
 ## Media
 
