@@ -30,6 +30,10 @@ De 25 bestanden in `media/parts/` vormen samen de volledige film. De build voegt
 
 De documentaire is de originele V2-film van 10 oktober 2026 met behoud van Nederlandse vertelling en ondertiteling, herverpakt in een webvriendelijke H.264/AAC MP4 (720p). De beelden in het gedeelte De details zijn expliciet als filmbeelden beschreven; Heinz' eigen foto's worden getoond in een afzonderlijk archief.
 
+## Vormgeving en beelddocumentatie
+
+De interactieve, responsieve site gebruikt CSS-perspectief, een stil filmfragment uit de oorspronkelijke documentaire en handmatig bedienbare beeldweergaven. De hero-auto is een met OpenAI gegenereerde visuele impressie, niet een originele foto. Heinz' persoonlijke portret en drie foto's in het archief zijn originele, door de familie goedgekeurde foto's; alleen verkleind en geoptimaliseerd, zonder wijzigingen aan zijn gezicht of lichaam. Filmstills zijn als zodanig gemarkeerd. Er zijn geen externe runtime-afhankelijkheden; de film en foto's worden lokaal gehost door Vercel.
+
 ## Testen
 
 `npm test` controleert de build, automatische foto-inventaris en veilige verwerking van bestandsnamen. De test gebruikt een tijdelijke testfoto en verwijdert die daarna.
