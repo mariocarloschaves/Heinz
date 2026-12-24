@@ -63,9 +63,20 @@ overlay.addEventListener('click',()=>{playFilm();film.focus()});
 film.addEventListener('play',()=>{overlay.hidden=true;videoError.hidden=true;drive.pause()});film.addEventListener('error',()=>{overlay.hidden=true;videoError.hidden=false});
 $$('.chapter').forEach(btn=>btn.addEventListener('click',()=>{playFilm(Number(btn.dataset.seek));$('#film-frame').scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});film.focus({preventScroll:true})}));
 const dialog=$('#lightbox'),lightboxImage=$('#lightbox-image'),caption=$('#lightbox-caption'),prev=$('#prev-photo'),next=$('#next-photo');let items=[],current=0,opener=null;
-function cards(){return $$('[data-lightbox]')}
+const filters=$('#gallery-filters'), ownerGallery=$('#owner-gallery'), photoCount=$('#photo-count');
+const ownerCards=Array.from(ownerGallery.querySelectorAll('[data-photo-group]'));
+if(ownerCards.length&&filters){
+  filters.hidden=false;
+  filters.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
+    const filter=button.dataset.filter;
+    filters.querySelectorAll('[data-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    const visible=ownerCards.filter(card=>{card.hidden=filter!=='all'&&card.dataset.photoGroup!==filter;return !card.hidden});
+    photoCount.textContent=visible.length+(visible.length===1?' foto':" foto's");
+  }));
+}
+function cards(item){const gallery=item.closest('.owner-gallery,.film-gallery');return Array.from((gallery||document).querySelectorAll('[data-lightbox]')).filter(card=>!card.hidden)}
 function showPhoto(index){if(!items.length)return;current=(index+items.length)%items.length;const item=items[current];lightboxImage.src=item.dataset.lightbox;lightboxImage.alt=item.querySelector('img')?.alt || item.dataset.caption;caption.textContent=item.dataset.caption;prev.hidden=next.hidden=items.length<2}
-function openPhoto(item){items=cards();opener=item;showPhoto(items.indexOf(item));dialog.showModal();document.body.style.overflow='hidden';$('#lightbox-close').focus()}
+function openPhoto(item){items=cards(item);opener=item;showPhoto(items.indexOf(item));dialog.showModal();document.body.style.overflow='hidden';$('#lightbox-close').focus()}
 if(typeof dialog.showModal==='function'){
   document.addEventListener('click',e=>{const item=e.target.closest('[data-lightbox]');if(item){e.preventDefault();openPhoto(item)}});
   $('#lightbox-close').addEventListener('click',()=>dialog.close());prev.addEventListener('click',()=>showPhoto(current-1));next.addEventListener('click',()=>showPhoto(current+1));

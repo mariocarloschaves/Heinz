@@ -34,7 +34,8 @@ await writeFile(path.join(dist,'gallery.json'),JSON.stringify(photos,null,2)+'\n
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
 const cards=photos.map(({src,caption})=>{
   const url=escapeHtml(src), label=escapeHtml(caption);
-  return `<a class="gallery-card" href="${url}" data-lightbox="${url}" data-caption="${label}"><img src="${url}" alt="${label}" loading="lazy" decoding="async"><span>${label}</span></a>`;
+  const group=/^Opel GT(?:\b|$)/i.test(caption)?'opel':'personal';
+  return `<a class="gallery-card" data-photo-group="${group}" href="${url}" data-lightbox="${url}" data-caption="${label}"><img src="${url}" alt="${label}" loading="lazy" decoding="async"><span>${label}</span></a>`;
 }).join('\n');
 const html=(await readFile(path.join(root,'index.html'),'utf8'))
   .replace('<!-- GALLERY_ITEMS -->',()=>cards)

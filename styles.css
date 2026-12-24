@@ -165,14 +165,19 @@ nav a:hover,nav a.active{color:var(--gold)}
 .photo-count{color:#676d62;font-size:12px;font-weight:600;text-align:right}
 .owner-gallery,.film-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .gallery-card{display:block;position:relative;text-align:left;padding:0;border:0;border-radius:5px;overflow:hidden;background:#d0cec4;aspect-ratio:4/3;isolation:isolate}
-.owner-gallery .gallery-card{aspect-ratio:4/5}
+.owner-gallery .gallery-card{aspect-ratio:4/3}
+.owner-gallery .gallery-card[data-photo-group="personal"] img{object-position:center 25%}
+.gallery-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.gallery-filter{border:1px solid #c9c7bc;background:transparent;color:#333b31;padding:10px 18px;border-radius:4px;font-size:12px;font-weight:750;min-height:44px;transition:background .2s,border-color .2s}
+.gallery-filter[aria-pressed=true]{background:#222923;border-color:#222923;color:#f6f1e7}
+.gallery-filter:hover{border-color:#94731b}
 .gallery-card img{height:100%;object-fit:cover;transition:transform .65s var(--ease);object-position:center 40%}
 .gallery-card:hover img{transform:scale(1.045)}
 .gallery-card:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#000a,transparent 45%);pointer-events:none}
 .gallery-card>span{position:absolute;left:16px;right:16px;bottom:16px;z-index:1;color:#fff;font-size:13px;font-weight:700;text-shadow:0 1px 5px #000}
 .film-still-head{margin-top:44px}
-.film-gallery{grid-template-columns:1.4fr 1fr 1fr}
-.film-gallery .gallery-card{aspect-ratio:5/4}
+.film-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}
+.film-gallery .gallery-card{aspect-ratio:16/9}
 .empty-state{border:1px dashed #b6b9ad;background:#e8e5da;color:#4d554c;display:grid;place-items:center;text-align:center;padding:45px 20px;border-radius:5px}
 .empty-icon{font-size:34px;color:#8c7741}
 .empty-state p{font-weight:700;margin-top:10px}
@@ -293,7 +298,7 @@ nav a:hover,nav a.active{color:var(--gold)}
   .chapter span{font-size:10px}
   .archive-head h3{font-size:18px}
   .owner-gallery,.film-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .film-gallery .gallery-wide{grid-column:span 2;aspect-ratio:16/9}
+  .gallery-filter{padding:9px 13px;font-size:11px}
   .gallery-card>span{font-size:12px;bottom:10px;left:10px;right:10px}
   .footer-grid{grid-template-columns:1fr;gap:19px}
   .footer-grid>div{justify-self:start;align-items:start}

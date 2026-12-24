@@ -22,7 +22,7 @@ De website staat in `dist`. De Vercel-configuratie bouwt `dist` automatisch bij 
 1. Voeg Heinz met zijn eigen GitHub-account als collaborator toe aan uitsluitend deze repository, als dat nog niet gebeurd is.
 2. Open de [fotomap](https://github.com/mariocarloschaves/Heinz/tree/main/photos) en klik op **Add file → Upload files**.
 3. Kies de foto's, controleer de bestandsnamen en klik op **Commit changes** (op de branch `main`).
-4. Vercel bouwt en publiceert de website automatisch. Nieuwe bestanden verschijnen na een geslaagde deployment in het fotoarchief. De bestandsnaam wordt automatisch de fotobeschrijving. Alleen JPG/JPEG, PNG, WebP en AVIF tot 24 MiB worden gepubliceerd. Alle uploads naar de openbare repository zijn openbaar; deel alleen bestanden waarvoor toestemming bestaat.
+4. Vercel bouwt en publiceert de website automatisch. Nieuwe bestanden verschijnen na een geslaagde deployment in het fotoarchief. De bestandsnaam wordt automatisch de fotobeschrijving. Begin de bestandsnaam met `Opel GT - ` om de foto onder de filter Opel GT te plaatsen; overige foto's blijven onder Alle foto's zichtbaar. Alleen JPG/JPEG, PNG, WebP en AVIF tot 24 MiB worden gepubliceerd. Alle uploads naar de openbare repository zijn openbaar; deel alleen bestanden waarvoor toestemming bestaat.
 
 ## Media
 
@@ -32,7 +32,7 @@ De documentaire is de originele V2-film van 10 oktober 2026 met behoud van Neder
 
 ## Vormgeving en beelddocumentatie
 
-De interactieve, responsieve site gebruikt CSS-perspectief, een stil filmfragment uit de oorspronkelijke documentaire en handmatig bedienbare beeldweergaven. De hero-auto is een met OpenAI gegenereerde visuele impressie, niet een originele foto. Heinz' persoonlijke portret en drie foto's in het archief zijn originele, door de familie goedgekeurde foto's; alleen verkleind en geoptimaliseerd, zonder wijzigingen aan zijn gezicht of lichaam. Filmstills zijn als zodanig gemarkeerd. Er zijn geen externe runtime-afhankelijkheden; de film en foto's worden lokaal gehost door Vercel.
+De interactieve, responsieve site gebruikt CSS-perspectief, een stil filmfragment uit de oorspronkelijke documentaire en handmatig bedienbare beeldweergaven. De hero-auto is een met OpenAI gegenereerde visuele impressie, niet een originele foto. Heinz' persoonlijke portret en de foto's in de map `photos/` zijn originele, door de familie goedgekeurde foto's; de eerste collectie is aangevuld met tien originele opnamen van zijn Opel GT en de restauratie. De foto's zijn alleen verkleind en geoptimaliseerd, zonder wijzigingen aan zijn gezicht of lichaam. De 15 filmstills (waaronder twaalf nieuwe frames uit de bestaande Higgsfield-film) staan in een aparte, duidelijk gemarkeerde verzameling. Geen nieuwe beelden van Heinz zijn gegenereerd. Er zijn geen externe runtime-afhankelijkheden; de film en foto's worden lokaal gehost door Vercel.
 
 ## Testen
 
