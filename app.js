@@ -8,7 +8,9 @@ const menu = $('.menu-toggle'), nav = $('#nav');
 function closeMenu(){menu.setAttribute('aria-expanded','false');menu.setAttribute('aria-label','Open navigatie');nav.classList.remove('open')}
 menu.addEventListener('click',()=>{if(menu.getAttribute('aria-expanded')==='true')closeMenu();else{menu.setAttribute('aria-expanded','true');menu.setAttribute('aria-label','Sluit navigatie');nav.classList.add('open')}});
 $$('#nav a').forEach(a=>a.addEventListener('click',closeMenu));
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&menu.getAttribute('aria-expanded')==='true'){closeMenu();menu.focus()}});
+document.addEventListener('pointerdown',e=>{if(menu.getAttribute('aria-expanded')==='true'&&!nav.contains(e.target)&&!menu.contains(e.target))closeMenu()});
+matchMedia('(min-width: 761px)').addEventListener?.('change',closeMenu);
 if(!reduce.matches && 'IntersectionObserver' in window){
   const reveal = new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');e.target.classList.remove('pending');reveal.unobserve(e.target)}}),{threshold:.07});
   $$('.reveal').forEach(el=>{el.classList.add('pending');reveal.observe(el)});
@@ -75,11 +77,15 @@ if(ownerCards.length&&filters){
   }));
 }
 function cards(item){const gallery=item.closest('.owner-gallery,.film-gallery');return Array.from((gallery||document).querySelectorAll('[data-lightbox]')).filter(card=>!card.hidden)}
-function showPhoto(index){if(!items.length)return;current=(index+items.length)%items.length;const item=items[current];lightboxImage.src=item.dataset.lightbox;lightboxImage.alt=item.querySelector('img')?.alt || item.dataset.caption;caption.textContent=item.dataset.caption;prev.hidden=next.hidden=items.length<2}
-function openPhoto(item){items=cards(item);opener=item;showPhoto(items.indexOf(item));dialog.showModal();document.body.style.overflow='hidden';$('#lightbox-close').focus()}
+function showPhoto(index){if(!items.length)return;current=(index+items.length)%items.length;const item=items[current];lightboxImage.src=item.dataset.lightbox;lightboxImage.alt=item.querySelector('img')?.alt || item.dataset.caption;caption.textContent=item.dataset.caption;$('#lightbox-counter').textContent=(current+1)+' / '+items.length;prev.hidden=next.hidden=items.length<2}
+function openPhoto(item){items=cards(item);opener=item;showPhoto(items.indexOf(item));dialog.showModal();document.documentElement.classList.add('lightbox-open');$('#lightbox-close').focus()}
 if(typeof dialog.showModal==='function'){
   document.addEventListener('click',e=>{const item=e.target.closest('[data-lightbox]');if(item){e.preventDefault();openPhoto(item)}});
   $('#lightbox-close').addEventListener('click',()=>dialog.close());prev.addEventListener('click',()=>showPhoto(current-1));next.addEventListener('click',()=>showPhoto(current+1));
-  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>{document.body.style.overflow='';lightboxImage.removeAttribute('src');opener?.focus()});
+  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});dialog.addEventListener('close',()=>{document.documentElement.classList.remove('lightbox-open');lightboxImage.removeAttribute('src');opener?.focus({preventScroll:true})});
+  const stage=$('.lightbox-stage');let touch=null;
+  stage.addEventListener('touchstart',e=>{touch=e.touches.length===1?{x:e.touches[0].clientX,y:e.touches[0].clientY}:null},{passive:true});
+  stage.addEventListener('touchcancel',()=>{touch=null},{passive:true});
+  stage.addEventListener('touchend',e=>{if(!touch||e.touches.length||e.changedTouches.length!==1){touch=null;return}const dx=e.changedTouches[0].clientX-touch.x,dy=e.changedTouches[0].clientY-touch.y;touch=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.6)showPhoto(current+(dx<0?1:-1))},{passive:true});
   dialog.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();showPhoto(current-1)}if(e.key==='ArrowRight'){e.preventDefault();showPhoto(current+1)}});
 }

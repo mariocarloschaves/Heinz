@@ -6,7 +6,7 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 await rm(dist, { force: true, recursive: true });
 await mkdir(dist, { recursive: true });
-for(const file of ['styles.css','app.js']) await cp(path.join(root,file),path.join(dist,file));
+for(const file of ['styles.css','app.js','upload.html']) await cp(path.join(root,file),path.join(dist,file));
 await cp(path.join(root,'assets'),path.join(dist,'assets'),{recursive:true});
 await mkdir(path.join(dist,'media'),{recursive:true});
 const partsDir=path.join(root,'media','parts');

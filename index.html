@@ -119,6 +119,7 @@
       <div class="wrap">
         <div class="section-head reveal"><div><p class="eyebrow"><span class="gold-line"></span> Uit zijn eigen archief</p><h2 id="archive-title">Herinneringen<span class="accent">.</span></h2></div><p>Een groeiende verzameling persoonlijke foto's, bijzondere momenten en restauratieprojecten van Heinz.</p></div>
         <div class="archive-head"><h3>Mijn fotoarchief</h3><span id="photo-count" class="photo-count" aria-live="polite"><!-- GALLERY_COUNT -->0 foto's</span></div>
+        <aside class="archive-owner"><div><strong>Voor Heinz</strong><span>Voeg zelf nieuwe foto’s toe aan je archief.</span></div><a class="upload-link" href="upload.html">Foto’s toevoegen <span aria-hidden="true">↗</span></a></aside>
         <div class="gallery-filters" id="gallery-filters" role="group" aria-label="Filter fotoarchief" hidden><button type="button" class="gallery-filter" data-filter="all" aria-pressed="true">Alle foto's</button><button type="button" class="gallery-filter" data-filter="opel" aria-pressed="false">Opel GT</button><button type="button" class="gallery-filter" data-filter="personal" aria-pressed="false">Overige foto's</button></div>
         <div class="owner-gallery" id="owner-gallery" aria-live="polite"><!-- GALLERY_ITEMS --></div>
         <div class="empty-state" id="gallery-state" data-gallery-empty="placeholder"><div class="empty-icon" aria-hidden="true">◫</div><p>Hier groeit het persoonlijke fotoarchief van Heinz.</p><small>Binnenkort meer foto's van zijn Opel GT en restauratieprojecten.</small></div>
@@ -144,6 +145,10 @@
     </section>
   </main>
   <footer class="footer"><div class="wrap footer-grid"><a class="brand" href="#top"><span class="brand-sign">HP<span></span></span><span class="brand-name">HEINZ PLUM<small>OPEL GT · 1972</small></span></a><p>Met liefde gemaakt. Een ode aan vakmanschap, herinneringen en de open weg.</p><div><span>Een kerstcadeau van familie.</span><a href="#top" class="underlink">Naar boven</a></div></div></footer>
-  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption"><button type="button" id="lightbox-close" class="lightbox-close" aria-label="Sluiten">×</button><button type="button" id="prev-photo" class="lightbox-nav prev" aria-label="Vorige afbeelding">‹</button><img id="lightbox-image" alt=""><button type="button" id="next-photo" class="lightbox-nav next" aria-label="Volgende afbeelding">›</button><p id="lightbox-caption"></p></dialog>
+  <dialog id="lightbox" class="lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-top"><span id="lightbox-counter" aria-live="polite"></span><button type="button" id="lightbox-close" class="lightbox-close" aria-label="Sluiten">×</button></div>
+    <div class="lightbox-stage"><img id="lightbox-image" alt=""></div>
+    <div class="lightbox-toolbar"><button type="button" id="prev-photo" class="lightbox-nav prev" aria-label="Vorige afbeelding">‹</button><p id="lightbox-caption"></p><button type="button" id="next-photo" class="lightbox-nav next" aria-label="Volgende afbeelding">›</button></div>
+  </dialog>
 </body>
 </html>

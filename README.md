@@ -19,10 +19,12 @@ De website staat in `dist`. De Vercel-configuratie bouwt `dist` automatisch bij 
 
 ## Publiceren via GitHub en Vercel
 
+**Heinz:** open de [Nederlandstalige uploadhandleiding](https://heinz-opel-gt-preview.vercel.app/upload.html) op je telefoon of computer. De handleiding bevat een directe knop naar GitHub.
+
 1. Voeg Heinz met zijn eigen GitHub-account als collaborator toe aan uitsluitend deze repository, als dat nog niet gebeurd is.
-2. Open de [fotomap](https://github.com/mariocarloschaves/Heinz/tree/main/photos) en klik op **Add file → Upload files**.
+2. Open [Foto’s uploaden](https://github.com/mariocarloschaves/Heinz/upload/main/photos) in Safari of Chrome, of open de fotomap en kies **Add file → Upload files**.
 3. Kies de foto's, controleer de bestandsnamen en klik op **Commit changes** (op de branch `main`).
-4. Vercel bouwt en publiceert de website automatisch. Nieuwe bestanden verschijnen na een geslaagde deployment in het fotoarchief. De bestandsnaam wordt automatisch de fotobeschrijving. Begin de bestandsnaam met `Opel GT - ` om de foto onder de filter Opel GT te plaatsen; overige foto's blijven onder Alle foto's zichtbaar. Alleen JPG/JPEG, PNG, WebP en AVIF tot 24 MiB worden gepubliceerd. Alle uploads naar de openbare repository zijn openbaar; deel alleen bestanden waarvoor toestemming bestaat.
+4. Vercel bouwt en publiceert de website automatisch. Nieuwe bestanden verschijnen na een geslaagde deployment in het fotoarchief. De bestandsnaam wordt automatisch de fotobeschrijving. Begin de bestandsnaam met `Opel GT - ` om de foto onder de filter Opel GT te plaatsen; overige foto's blijven onder Alle foto's zichtbaar. Alleen JPG/JPEG, PNG, WebP en AVIF tot 24 MiB worden gepubliceerd. Alle uploads naar de openbare repository zijn openbaar; deel alleen bestanden waarvoor toestemming bestaat en verwijder zo nodig locatiegegevens. HEIC/HEIF wordt niet gepubliceerd: converteer eerst naar JPG.
 
 ## Media
 
