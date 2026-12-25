@@ -66,16 +66,43 @@ film.addEventListener('play',()=>{overlay.hidden=true;videoError.hidden=true;dri
 $$('.chapter').forEach(btn=>btn.addEventListener('click',()=>{playFilm(Number(btn.dataset.seek));$('#film-frame').scrollIntoView({block:'center',behavior:reduce.matches?'auto':'smooth'});film.focus({preventScroll:true})}));
 const dialog=$('#lightbox'),lightboxImage=$('#lightbox-image'),caption=$('#lightbox-caption'),prev=$('#prev-photo'),next=$('#next-photo');let items=[],current=0,opener=null;
 const filters=$('#gallery-filters'), ownerGallery=$('#owner-gallery'), photoCount=$('#photo-count');
-const ownerCards=Array.from(ownerGallery.querySelectorAll('[data-photo-group]'));
+const ownerCards=Array.from(ownerGallery.querySelectorAll('[data-media-type]'));
+const ownerVideos=Array.from(ownerGallery.querySelectorAll('video'));
+const filterEmpty=$('#gallery-filter-empty');
+function mediaCount(cards){
+  const photos=cards.filter(card=>card.dataset.mediaType==='photo').length,videos=cards.length-photos;
+  return [photos||!videos?photos+(photos===1?' foto':" foto's"):'',videos?videos+(videos===1?' video':" video's"):''].filter(Boolean).join(' · ');
+}
 if(ownerCards.length&&filters){
   filters.hidden=false;
   filters.querySelectorAll('[data-filter]').forEach(button=>button.addEventListener('click',()=>{
     const filter=button.dataset.filter;
     filters.querySelectorAll('[data-filter]').forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
-    const visible=ownerCards.filter(card=>{card.hidden=filter!=='all'&&card.dataset.photoGroup!==filter;return !card.hidden});
-    photoCount.textContent=visible.length+(visible.length===1?' foto':" foto's");
+    const visible=ownerCards.filter(card=>{
+      const type=card.dataset.mediaType,group=card.dataset.photoGroup;
+      const show=filter==='all'||filter===type||(type==='photo'&&filter===group);
+      card.hidden=!show;
+      if(!show)card.querySelector('video')?.pause();
+      return show;
+    });
+    photoCount.textContent=mediaCount(visible);
+    filterEmpty.hidden=visible.length!==0;
+    filterEmpty.textContent=filter==='video'?'Heinz heeft nog geen eigen video’s toegevoegd.':'Er zijn nog geen bestanden in deze categorie.';
   }));
 }
+ownerVideos.forEach(video=>{
+  const card=video.closest('.owner-video-card'),start=card.querySelector('.owner-video-play'),error=card.querySelector('.owner-video-error');
+  function fallback(){start.hidden=true;error.hidden=false;}
+  start.addEventListener('click',async()=>{start.hidden=true;error.hidden=true;try{await video.play();}catch{fallback();}});
+  video.addEventListener('error',fallback);
+  video.querySelector('source')?.addEventListener('error',fallback);
+  video.addEventListener('play',()=>{
+    start.hidden=true;error.hidden=true;film.pause();drive.pause();
+    ownerVideos.forEach(other=>{if(other!==video)other.pause()});
+  });
+});
+film.addEventListener('play',()=>ownerVideos.forEach(video=>video.pause()));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)ownerVideos.forEach(video=>video.pause())});
 function cards(item){const gallery=item.closest('.owner-gallery,.film-gallery,.exhibit-stage');return Array.from((gallery||document).querySelectorAll('[data-lightbox]')).filter(card=>!card.hidden)}
 function showPhoto(index){if(!items.length)return;current=(index+items.length)%items.length;const item=items[current];lightboxImage.src=item.dataset.lightbox;lightboxImage.alt=item.querySelector('img')?.alt || item.dataset.caption;caption.textContent=item.dataset.caption;$('#lightbox-counter').textContent=(current+1)+' / '+items.length;prev.hidden=next.hidden=items.length<2}
 function openPhoto(item){items=cards(item);opener=item;showPhoto(items.indexOf(item));dialog.showModal();document.documentElement.classList.add('lightbox-open');$('#lightbox-close').focus()}

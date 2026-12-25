@@ -372,3 +372,31 @@ html:not(.js) .exhibit-layout{grid-template-columns:1fr}
 .upload-note p+p{margin-top:12px}
 .upload-return{margin-top:27px}
 @media(max-width:760px){.upload-main{padding:32px max(var(--pad),env(safe-area-inset-right,0px)) max(48px,env(safe-area-inset-bottom,0px)) max(var(--pad),env(safe-area-inset-left,0px))}.upload-steps li{grid-template-columns:35px 1fr;gap:9px;padding-block:22px}.upload-steps .btn{width:100%}.upload-page .brand-name small{display:none}.upload-page .brand{gap:8px}.upload-back{font-size:12px}.upload-note{padding:16px}}
+
+/* Personal media archive — motion only on explicit play; no video preload. */
+.owner-video-card{min-width:0;display:flex;flex-direction:column;border:1px solid #d5d0c4;border-radius:6px;overflow:hidden;background:#faf8f1;color:#242b24}
+.owner-video-player{position:relative;display:grid;place-items:center;aspect-ratio:16/9;background:#171c18;overflow:hidden}
+.owner-video-player video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#171c18}
+.owner-video-play{display:none;position:absolute;inset:0;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:radial-gradient(ellipse at 50% 45%,#353b2a,#111713 75%);color:#e9dfc2;font:700 13px/1.3 var(--display);border:0;cursor:pointer}
+.js .owner-video-play{display:flex}
+.owner-play-icon{width:53px;height:53px;display:grid;place-items:center;border:1px solid #dcb342;border-radius:50%;font-size:20px;padding-left:3px;color:#edbf42;background:#242a22;transition:transform .25s var(--ease)}
+.owner-video-play:hover .owner-play-icon{transform:scale(1.08)}
+.owner-video-info{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 14px;min-height:64px}
+.owner-video-info h4{font-size:14px;line-height:1.35;overflow-wrap:anywhere;min-width:0}
+.owner-video-download{font-size:12px;color:#6b5420;font-weight:750;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:3px;flex-shrink:0}
+.owner-video-error{padding:0 14px 14px;font-size:12px;line-height:1.45;color:#6b3928}
+.archive-filter-empty{padding:26px 0;color:#60685e;font-size:15px;line-height:1.55}
+/* A user-uploaded hero photograph is framed, rather than treated as a transparent cutout. */
+.hero-photo-mode .car-layer{width:min(59%,920px);right:4%;bottom:16%;max-height:65%;border-radius:8px;overflow:hidden;background:#202822;box-shadow:0 26px 80px #0007;border:1px solid #ffffff24}
+.hero-photo-mode .hero-car{height:auto;max-height: min(57vw,550px);aspect-ratio:16/10;object-fit:contain;filter:none;background:#171d19}
+.hero-photo-mode .car-shadow{display:none}
+.hero-photo-mode .hero-year{right:6%;bottom:13%}
+@media(max-width:760px){
+  .owner-video-card{grid-column:1/-1}
+  .owner-video-info{padding:9px 12px;min-height:54px}
+  .hero-photo-mode .hero-set{height:auto;aspect-ratio:16/10;margin:18px 0 5px}
+  .hero-photo-mode .car-layer{width:calc(100% - var(--pad)*2);max-height:none;right:var(--pad);bottom:5%;top:auto}
+  .hero-photo-mode .hero-car{max-height:none;aspect-ratio:16/10}
+  .hero-photo-mode .hero-year{right:8%;bottom:1%}
+}
+@media(prefers-reduced-motion:reduce){.owner-play-icon{transition:none}}

@@ -7,3 +7,5 @@ Plaats hier je eigen foto's van de Opel GT of andere restauraties. Gebruik JPG, 
 Na het uploaden kies je **Commit changes** op de `main` branch. Zodra de gekoppelde Vercel-website klaar is met bouwen, staan de nieuwe foto's automatisch in het fotoarchief. Je hoeft geen code aan te passen.
 
 HEIC/HEIF wordt niet gepubliceerd; zet deze bestanden eerst om naar JPG. Verwijder eventueel locatiegegevens voordat je foto’s openbaar maakt.
+
+Video’s horen bij voorkeur in de map [videos](https://github.com/mariocarloschaves/Heinz/tree/main/videos). Voor startpaginafoto’s gebruik je [homepage](https://github.com/mariocarloschaves/Heinz/tree/main/homepage). De beheerhandleiding legt beide uit.
