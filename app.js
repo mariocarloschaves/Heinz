@@ -76,7 +76,7 @@ if(ownerCards.length&&filters){
     photoCount.textContent=visible.length+(visible.length===1?' foto':" foto's");
   }));
 }
-function cards(item){const gallery=item.closest('.owner-gallery,.film-gallery');return Array.from((gallery||document).querySelectorAll('[data-lightbox]')).filter(card=>!card.hidden)}
+function cards(item){const gallery=item.closest('.owner-gallery,.film-gallery,.exhibit-stage');return Array.from((gallery||document).querySelectorAll('[data-lightbox]')).filter(card=>!card.hidden)}
 function showPhoto(index){if(!items.length)return;current=(index+items.length)%items.length;const item=items[current];lightboxImage.src=item.dataset.lightbox;lightboxImage.alt=item.querySelector('img')?.alt || item.dataset.caption;caption.textContent=item.dataset.caption;$('#lightbox-counter').textContent=(current+1)+' / '+items.length;prev.hidden=next.hidden=items.length<2}
 function openPhoto(item){items=cards(item);opener=item;showPhoto(items.indexOf(item));dialog.showModal();document.documentElement.classList.add('lightbox-open');$('#lightbox-close').focus()}
 if(typeof dialog.showModal==='function'){

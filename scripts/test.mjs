@@ -14,3 +14,15 @@ assert.ok(guide.includes('Commit changes'));
 assert.ok(guide.includes('HEIC'));
 assert.ok(!(await readFile(path.join(root,'dist','index.html'),'utf8')).includes('upload.html'),'Owner upload guide must not be linked from the public portfolio');
 console.log('Photo upload, cleanup and owner guide checks passed.');
+
+const publicHtml=await readFile(path.join(root,'dist','index.html'),'utf8');
+const productionCards=[...publicHtml.matchAll(/data-production-image="(\d{2})" href="assets\/production\/\1\.webp"/g)];
+assert.equal(productionCards.length,65,'All production images must be individually represented');
+assert.equal(new Set(productionCards.map(m=>m[1])).size,65,'No duplicated production IDs');
+for (const [,id] of productionCards) await access(path.join(root,'dist','assets','production',id+'.webp'));
+assert.ok(publicHtml.includes('filmische AI-reconstructies, geen authentieke persoonlijke'), 'Provenance must be clear');
+for (const [view,file] of [['exterior','front.webp'],['interior','interior.webp'],['engine','engine.webp']]){
+  assert.ok(publicHtml.includes('id="view-'+view+'"'));
+  assert.ok(publicHtml.includes('class="exhibit-image-link" href="assets/'+file+'"'));
+}
+console.log('65 production images and all three category photo links verified.');

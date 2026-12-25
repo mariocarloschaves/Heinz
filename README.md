@@ -36,6 +36,8 @@ De documentaire is de originele V2-film van 10 oktober 2026 met behoud van Neder
 
 De interactieve, responsieve site gebruikt CSS-perspectief, een stil filmfragment uit de oorspronkelijke documentaire en handmatig bedienbare beeldweergaven. De hero-auto is een met OpenAI gegenereerde visuele impressie, niet een originele foto. Heinz' persoonlijke portret en de foto's in de map `photos/` zijn originele, door de familie goedgekeurde foto's; de eerste collectie is aangevuld met tien originele opnamen van zijn Opel GT en de restauratie. De foto's zijn alleen verkleind en geoptimaliseerd, zonder wijzigingen aan zijn gezicht of lichaam. De 15 filmstills (waaronder twaalf nieuwe frames uit de bestaande Higgsfield-film) staan in een aparte, duidelijk gemarkeerde verzameling. Geen nieuwe beelden van Heinz zijn gegenereerd. Er zijn geen externe runtime-afhankelijkheden; de film en foto's worden lokaal gehost door Vercel.
 
+De afzonderlijke productiecollectie bevat 65 genummerde AI-reconstructies uit het teruggevonden reviewarchief van de documentaire (oktober 2026). Het oorspronkelijke reviewbestand bevat preproductiebeelden; welke afzonderlijke beelden in de uiteindelijke montage zijn gebruikt kon niet onafhankelijk worden bevestigd. Ze zijn uitsluitend als reconstructies aangeduid, niet als authentieke foto's. De WebP-versies staan in `assets/production/`.
+
 ## Testen
 
 `npm test` controleert de build, automatische foto-inventaris en veilige verwerking van bestandsnamen. De test gebruikt een tijdelijke testfoto en verwijdert die daarna.
