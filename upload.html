@@ -5,23 +5,124 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111313">
   <meta name="robots" content="noindex">
-  <title>Foto’s toevoegen — Heinz Plum</title>
+  <title>Foto’s beheren — Heinz Plum</title>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .guide-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:28px 0 34px}
+    .guide-nav a{min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:64px;padding:15px 16px;border:1px solid #c9c6ba;border-radius:5px;background:#faf8f2;font-size:15px;font-weight:800;line-height:1.35;color:#262d25}
+    .guide-nav a::after{content:"↓";color:#80641b;font-size:20px;flex-shrink:0}
+    .guide-nav a:hover,.guide-nav a:focus-visible{border-color:#9b7827;background:#f4ebce}
+    .guide-section{scroll-margin-top:106px;padding-top:26px;margin-top:30px;border-top:1px solid var(--line-dark)}
+    .guide-section h2{font:800 clamp(27px,4vw,36px)/1.12 var(--display);letter-spacing:-.045em;margin-bottom:12px}
+    .guide-section>p{color:#4d554c;margin-bottom:16px;line-height:1.65}
+    .guide-actions{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 20px}
+    .guide-actions .btn{font-size:14px;min-height:49px;align-items:center}
+    .guide-actions .secondary{background:transparent;color:#263029;border:1px solid #aaa99d}
+    .guide-section .guide-list{list-style:none;padding:0;margin:16px 0 0;counter-reset:guide-step}
+    .guide-list li{counter-increment:guide-step;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;color:#333d33;border-bottom:1px solid #dcd8cc;line-height:1.6;font-size:15px}
+    .guide-list li::before{content:counter(guide-step);width:29px;height:29px;display:grid;place-items:center;background:#e6d9aa;color:#46380d;border-radius:50%;font-weight:800;font-size:14px}
+    .guide-list li>span{min-width:0;overflow-wrap:anywhere}
+    .guide-example{margin:17px 0;padding:16px 18px;border:1px solid #d4d0c3;border-radius:4px;background:#faf8f2}
+    .guide-example strong{display:block;color:#222923;margin-bottom:6px;overflow-wrap:anywhere}
+    .guide-example p{font-size:14px;line-height:1.6;color:#535d50;margin:0}
+    .guide-subhead{font-size:19px;line-height:1.35;margin:22px 0 4px;letter-spacing:-.02em;color:#202720}
+    .guide-warning{background:#eee3c5;padding:14px 16px;margin:18px 0;border-left:3px solid #aa8426;font-size:14px;line-height:1.65;color:#3e3a2a}
+    .guide-faq{display:grid;gap:0;margin-top:12px}
+    .guide-faq details{border-bottom:1px solid #d7d2c4;padding:0}
+    .guide-faq summary{font-weight:750;cursor:pointer;padding:15px 0;min-height:49px;color:#30392e}
+    .guide-faq details p{font-size:15px;color:#4e594d;line-height:1.65;padding:0 0 16px}
+    .guide-note{font-size:14px;line-height:1.6;color:#555c53}
+    .guide-help{margin-top:24px;padding-top:18px;border-top:1px solid var(--line-dark);font-size:14px;color:#525c51}
+    .guide-help a{text-decoration:underline;text-underline-offset:3px}
+    @media(max-width:480px){.guide-nav{gap:8px;margin:22px 0 28px}.guide-nav a{font-size:14px;padding:12px 10px;min-height:59px}.guide-actions{display:grid;grid-template-columns:1fr}.guide-actions .btn{width:100%;text-align:center}.guide-section{margin-top:26px;padding-top:21px;scroll-margin-top:86px}.guide-list li{font-size:15px}.guide-example{padding:14px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
 </head>
 <body class="upload-page">
   <header class="topbar"><div class="topbar-inner"><a class="brand" href="/" aria-label="Heinz Plum, beginpagina"><span class="brand-sign">HP<span></span></span><span class="brand-name">HEINZ PLUM<small>OPEL GT · 1972</small></span></a><a class="upload-back" href="/#archief">← Fotoarchief</a></div></header>
   <main class="upload-main">
     <p class="eyebrow"><span class="gold-line"></span> Voor Heinz</p>
-    <h1>Foto’s toevoegen<span class="accent">.</span></h1>
-    <p class="upload-intro">Je eigen website groeit met jouw herinneringen. Voeg foto’s toe vanaf je telefoon, tablet of computer. Je hoeft niets aan de website te veranderen.</p>
-    <ol class="upload-steps">
-      <li><span class="upload-number" aria-hidden="true">01</span><div><h2>Log één keer in bij GitHub</h2><p>Maak een gratis GitHub-account aan als je er nog geen hebt. Accepteer daarna Mário’s uitnodiging voor jouw fotorepository. Die toegang is nodig om foto’s toe te voegen.</p><a class="underlink" href="https://github.com/signup">Gratis account aanmaken</a></div></li>
-      <li><span class="upload-number" aria-hidden="true">02</span><div><h2>Kies je foto’s</h2><p>Open de uploadpagina hieronder in Safari of Chrome. Tik op <strong>choose your files</strong> en selecteer één of meer foto’s. Gebruik JPG, PNG, WebP of AVIF, maximaal 24 MiB per foto. Geef ze eventueel een naam zoals <strong>Opel GT - motorrestauratie.jpg</strong>.</p><a class="btn btn-gold" href="https://github.com/mariocarloschaves/Heinz/upload/main/photos">Foto’s uploaden via GitHub <span aria-hidden="true">↗</span></a></div></li>
-      <li><span class="upload-number" aria-hidden="true">03</span><div><h2>Bevestig en bekijk je website</h2><p>Tik onderaan op <strong>Commit changes</strong>. Kies, indien gevraagd, rechtstreeks opslaan op <strong>main</strong> en bevestig. Vercel publiceert de foto’s zodra de nieuwe build klaar is. Wacht even en herlaad het fotoarchief.</p><a class="underlink" href="/#archief">Bekijk mijn fotoarchief</a></div></li>
-    </ol>
-    <aside class="upload-note"><h2>Goed om te weten</h2><p>Foto’s van een iPhone kunnen HEIC zijn. Kies voor toekomstige foto's bij <strong>Instellingen → Camera → Structuren → Meest compatibel</strong>. Zet bestaande HEIC-foto’s eerst om naar JPG. De website publiceert geen HEIC-bestanden.</p><p>Het archief én de GitHub-repository zijn openbaar. Upload alleen foto’s die je met iedereen wilt delen; verwijder eventueel locatiegegevens uit de foto’s voordat je ze uploadt.</p></aside>
-    <div class="upload-return"><a class="underlink" href="/#archief">← Terug naar de website</a></div>
+    <h1>Foto’s beheren<span class="accent">.</span></h1>
+    <p class="upload-intro">Je regelt jouw fotoarchief zelf vanaf je telefoon, tablet of computer. Kies wat je wilt doen. Elke bevestigde wijziging in GitHub wordt automatisch verwerkt op je website.</p>
+    <nav class="guide-nav" aria-label="Kies een fotobewerking">
+      <a href="#toevoegen">Foto’s toevoegen</a><a href="#verwijderen">Foto verwijderen</a><a href="#hernoemen">Naam wijzigen</a><a href="#vervangen">Foto vervangen</a>
+    </nav>
+    <aside class="upload-note" aria-labelledby="account-title"><h2 id="account-title">Voordat je begint</h2><p>Open GitHub in Safari of Chrome en log in met je eigen account <strong>Gtjuniorheinz</strong>. Je hebt al toegang tot de repository. Werk uitsluitend in de map <strong>photos</strong>; raak andere mappen en bestanden van de website niet aan.</p><p><strong>Commit changes</strong> (Wijzigingen vastleggen) is de knop waarmee je een wijziging opslaat. Kies altijd <strong>main</strong> (de bestaande hoofdbranch), niet een nieuwe branch. Vercel werkt daarna je website bij.</p></aside>
+
+    <section class="guide-section" id="toevoegen" aria-labelledby="add-title">
+      <h2 id="add-title">Foto’s toevoegen</h2>
+      <p>Voeg één of meerdere foto’s tegelijk toe. Je hoeft geen code te schrijven.</p>
+      <div class="guide-actions"><a class="btn btn-gold" href="https://github.com/mariocarloschaves/Heinz/upload/main/photos">Foto’s uploaden via GitHub <span aria-hidden="true">↗</span></a></div>
+      <ol class="guide-list">
+        <li><span>Open de gouden knop hierboven. Je komt rechtstreeks in de juiste map op GitHub.</span></li>
+        <li><span>Tik op <strong>choose your files</strong> (bestanden kiezen). Op je telefoon kun je de fotobibliotheek of Bestanden kiezen.</span></li>
+        <li><span>Selecteer je foto’s. Controleer dat de bestandsnamen en afbeeldingen kloppen.</span></li>
+        <li><span>Scroll naar beneden. Kies <strong>Commit directly to the main branch</strong> (rechtstreeks op main vastleggen) als GitHub daarom vraagt. Tik op <strong>Commit changes</strong>.</span></li>
+        <li><span>Wacht enkele minuten en open het <a class="underlink" href="/#archief">fotoarchief</a>. Vernieuw de pagina en kies <strong>Alle foto’s</strong>.</span></li>
+      </ol>
+      <div class="guide-example"><strong>Opel GT - Motorruimte.jpg</strong><p>De naam van het bestand wordt de tekst bij de foto. Begin met <strong style="display:inline">Opel GT - </strong> om de foto ook onder de categorie Opel GT te tonen.</p></div>
+    </section>
+
+    <section class="guide-section" id="verwijderen" aria-labelledby="delete-title">
+      <h2 id="delete-title">Een foto verwijderen</h2>
+      <p>Verwijder alleen het specifieke fotobestand dat je niet meer op je website wilt tonen.</p>
+      <div class="guide-actions"><a class="btn btn-gold" href="https://github.com/mariocarloschaves/Heinz/tree/main/photos">Mijn fotobestanden bekijken <span aria-hidden="true">↗</span></a></div>
+      <ol class="guide-list">
+        <li><span>Open de map <strong>photos</strong> via de knop hierboven.</span></li>
+        <li><span>Tik op de bestandsnaam van de foto die je wilt verwijderen. Controleer de afbeelding goed.</span></li>
+        <li><span>Open het menu met de drie puntjes (<strong>…</strong>) rechtsboven bij het bestand.</span></li>
+        <li><span>Kies <strong>Delete file</strong> (Bestand verwijderen). Kies nooit <strong>Delete directory</strong> (Map verwijderen).</span></li>
+        <li><span>Bevestig via <strong>Commit changes</strong> op <strong>main</strong>. Na de volgende publicatie verdwijnt de foto uit je website. Vernieuw het fotoarchief.</span></li>
+      </ol>
+      <div class="guide-warning"><strong>Let op:</strong> een verwijderde foto verdwijnt uit de actuele website, maar kan nog in de openbare GitHub-geschiedenis staan. Wil je iets om privacyredenen volledig verwijderen? Neem dan eerst contact op met Mário.</div>
+    </section>
+
+    <section class="guide-section" id="hernoemen" aria-labelledby="rename-title">
+      <h2 id="rename-title">De naam van een foto wijzigen</h2>
+      <p>De bestandsnaam bepaalt de tekst onder de foto en eventueel de categorie. Geef je foto daarom een duidelijke naam vóór het uploaden.</p>
+      <h3 class="guide-subhead">Op je iPhone of iPad</h3>
+      <ol class="guide-list">
+        <li><span>Open de foto in de Foto’s-app en kies <strong>Delen → Bewaar in Bestanden</strong>.</span></li>
+        <li><span>Open de app <strong>Bestanden</strong>, zoek de foto en houd de bestandsnaam ingedrukt.</span></li>
+        <li><span>Kies <strong>Wijzig naam</strong>. Bijvoorbeeld <strong>Opel GT - Nieuwe velgen.jpg</strong>. Laat de juiste bestandsextensie (zoals .jpg of .png) staan.</span></li>
+        <li><span>Ga naar de uploadpagina en kies nu de foto uit <strong>Bestanden</strong>, niet uit de fotobibliotheek.</span></li>
+      </ol>
+      <div class="guide-actions"><a class="btn btn-gold" href="https://github.com/mariocarloschaves/Heinz/upload/main/photos">Foto met nieuwe naam uploaden <span aria-hidden="true">↗</span></a></div>
+      <h3 class="guide-subhead">Op een computer</h3><p>Zoek de foto in Verkenner (Windows) of Finder (Mac), kies <strong>Naam wijzigen</strong> en upload het bestand daarna op GitHub.</p>
+      <h3 class="guide-subhead">Een foto die al online staat hernoemen</h3>
+      <ol class="guide-list">
+        <li><span>Gebruik je originele foto op je toestel, of open de foto in de <a class="underlink" href="https://github.com/mariocarloschaves/Heinz/tree/main/photos">map photos</a> en gebruik de downloadknop als die beschikbaar is.</span></li>
+        <li><span>Wijzig de bestandsnaam op je toestel, zoals hierboven beschreven. Voor afbeeldingen is rechtstreeks hernoemen in GitHub niet altijd beschikbaar.</span></li>
+        <li><span>Upload dezelfde foto met de nieuwe naam op <strong>main</strong>.</span></li>
+        <li><span>Controleer eerst of de foto met de nieuwe naam op de website verschijnt. Verwijder daarna pas het oude bestand volgens de <a class="underlink" href="#verwijderen">verwijderstappen</a>.</span></li>
+      </ol>
+      <div class="guide-example"><strong>Opel GT - Restauratie motor.jpg</strong><p>Verschijnt als tekst bij de foto én onder Opel GT. Een andere bestandsnaam, bijvoorbeeld Werkplaats.jpg, verschijnt bij Alle foto’s en Overige foto’s.</p></div>
+    </section>
+
+    <section class="guide-section" id="vervangen" aria-labelledby="replace-title">
+      <h2 id="replace-title">Een bestaande foto vervangen</h2>
+      <p>Heb je een scherpere foto of wil je een oudere foto vervangen? Zo houd je altijd een werkende afbeelding op je website.</p>
+      <ol class="guide-list">
+        <li><span>Bewaar de nieuwe foto op je toestel met een duidelijke, nieuwe bestandsnaam.</span></li>
+        <li><span><a class="underlink" href="https://github.com/mariocarloschaves/Heinz/upload/main/photos">Upload de nieuwe foto</a> en bevestig met <strong>Commit changes</strong> op main.</span></li>
+        <li><span>Wacht tot de nieuwe foto zichtbaar is in het fotoarchief.</span></li>
+        <li><span>Wil je de oude foto niet meer tonen? <a class="underlink" href="#verwijderen">Verwijder de oude foto</a> en bevestig opnieuw. Laat beide staan als je ze allebei wilt bewaren.</span></li>
+      </ol>
+    </section>
+
+    <aside class="upload-note" aria-labelledby="format-title"><h2 id="format-title">Bestanden en privacy</h2><p>Gebruik JPG/JPEG, PNG, WebP of AVIF, maximaal 24 MiB per foto. iPhone-foto’s kunnen HEIC zijn: zet bestaande HEIC-foto’s om naar JPG; wijzig niet alleen de bestandsextensie. Voor nieuwe iPhone-foto’s kun je bij <strong>Instellingen → Camera → Structuren → Meest compatibel</strong> kiezen.</p><p>De website en GitHub-repository zijn openbaar. Deel alleen foto’s die iedereen mag zien. Verwijder indien nodig locatiegegevens en andere privé-informatie voordat je uploadt.</p></aside>
+
+    <section class="guide-section" id="hulp" aria-labelledby="help-title">
+      <h2 id="help-title">Kom je er niet uit?</h2>
+      <div class="guide-faq">
+        <details><summary>Ik zie mijn nieuwe foto nog niet.</summary><p>Controleer of je de wijziging hebt bevestigd op <strong>main</strong> in de map photos. Wacht enkele minuten, open de website opnieuw en kies Alle foto’s. Controleer ook het bestandstype en de bestandsgrootte.</p></details>
+        <details><summary>De knop Upload files of Delete file ontbreekt.</summary><p>Controleer of je met je eigen GitHub-account bent ingelogd. Open GitHub in Safari of Chrome. Op een iPhone kun je indien nodig via het paginamenu de desktopwebsite aanvragen. Gebruik altijd de map photos via de knoppen in deze handleiding.</p></details>
+        <details><summary>Ik heb per ongeluk iets verkeerd gedaan.</summary><p>Stop met wijzigen. Laat het aan Mário weten en geef aan welke foto of bestandsnaam het betreft. Hij kan de laatste versie in GitHub controleren en zo nodig herstellen.</p></details>
+      </div>
+      <div class="guide-actions"><a class="btn btn-gold" href="/#archief">Terug naar mijn fotoarchief</a><a class="btn secondary" href="https://github.com/mariocarloschaves/Heinz/tree/main/photos">Beheer mijn fotobestanden <span aria-hidden="true">↗</span></a></div>
+      <p class="guide-help">Meer uitleg: <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">uploaden</a> · <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/deleting-files-in-a-repository">verwijderen</a> · <a href="https://docs.github.com/en/repositories/working-with-files/managing-files/renaming-a-file">hernoemen</a> (GitHub-help).</p>
+    </section>
   </main>
 </body>
 </html>
