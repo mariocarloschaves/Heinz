@@ -12,5 +12,5 @@ const guide=await readFile(path.join(root,'dist','upload.html'),'utf8');
 assert.ok(guide.includes('https://github.com/mariocarloschaves/Heinz/upload/main/photos'));
 assert.ok(guide.includes('Commit changes'));
 assert.ok(guide.includes('HEIC'));
-assert.ok((await readFile(path.join(root,'dist','index.html'),'utf8')).includes('href="upload.html"'));
+assert.ok(!(await readFile(path.join(root,'dist','index.html'),'utf8')).includes('upload.html'),'Owner upload guide must not be linked from the public portfolio');
 console.log('Photo upload, cleanup and owner guide checks passed.');
