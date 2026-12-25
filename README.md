@@ -19,18 +19,14 @@ De website staat in `dist`. De Vercel-configuratie bouwt `dist` automatisch bij 
 
 ## Publiceren via GitHub en Vercel
 
-**Heinz:** open de [Nederlandstalige uploadhandleiding](https://heinz-opel-gt-preview.vercel.app/upload.html) op je telefoon of computer. De handleiding bevat directe knoppen naar GitHub, ook voor video’s en het vervangen van startpaginafoto’s.
+**Heinz:** open het [Nederlandstalige beheerdashboard](https://heinz-opel-gt-preview.vercel.app/upload.html) op je telefoon of computer. Je kunt vanuit daar foto's en video's bij de juiste categorie uploaden, een volgorde kiezen, bijschriften bewerken, startpaginafoto's instellen, teksten veranderen en onderdelen verbergen.
 
-1. Voeg Heinz met zijn eigen GitHub-account als collaborator toe aan uitsluitend deze repository, als dat nog niet gebeurd is.
-2. Open [Foto’s uploaden](https://github.com/mariocarloschaves/Heinz/upload/main/photos) in Safari of Chrome, of open de fotomap en kies **Add file → Upload files**.
-3. Kies de foto's, controleer de bestandsnamen en klik op **Commit changes** (op de branch `main`).
-4. Vercel bouwt en publiceert de website automatisch. Nieuwe bestanden verschijnen na een geslaagde deployment in het fotoarchief. De bestandsnaam wordt automatisch de fotobeschrijving. Begin de bestandsnaam met `Opel GT - ` om de foto onder de filter Opel GT te plaatsen; overige foto's blijven onder Alle foto's zichtbaar. Foto’s: JPG/JPEG, PNG, WebP en AVIF tot 24 MiB. Alle uploads naar de openbare repository zijn openbaar; deel alleen bestanden waarvoor toestemming bestaat en verwijder zo nodig locatiegegevens. HEIC/HEIF wordt niet gepubliceerd: converteer eerst naar JPG.
-
-### Video’s en startpaginafoto’s
-
-- [Upload video’s](https://github.com/mariocarloschaves/Heinz/upload/main/videos) naar `videos/`. MP4 (H.264/AAC) is aanbevolen; ook WebM, M4V en MOV worden getoond. Browserondersteuning varieert voor MOV en HEVC. Maximaal 24 MiB per bestand; voorkom onnodig grote videobestanden. De videospeler laadt niet vooraf en heeft een downloadmogelijkheid. Het oorspronkelijke filmfragment wordt niet gewijzigd.
-- [Startpaginafoto’s wijzigen](https://github.com/mariocarloschaves/Heinz/upload/main/homepage): upload een foto met de naam `hero`, `heinz`, `detail`, `exterieur`, `interieur`, `techniek` of `filmcover` en de juiste afbeeldingsextensie. Eén bestand per plek (max. 24 MiB). Een ontbrekende of dubbele naam gebruikt de oorspronkelijke foto. Verwijder het eigen bestand om terug te keren naar de standaard. De hoofdfoto van de Opel GT dient geen zichtbaar kenteken te hebben. Zie de [beheerhandleiding](https://heinz-opel-gt-preview.vercel.app/upload.html#homepage) voor de namen en stap-voor-stapuitleg.
-- Het optionele beheeradres staat niet in de publieke navigatie. GitHub-toegang bepaalt wie wijzigingen kan vastleggen; openbare GitHub-geschiedenis en oudere deployments kunnen eerdere bestanden behouden.
+- Per album bestaat een aparte map onder `photos/` en `videos/`: exterieur, interieur, techniek, restauratie, op-de-weg, heinz en overig. De algemene mappen blijven ondersteund. Foto's in de drie eerste categorieën verschijnen ook bij de betreffende Opel GT-tab.
+- Voor zeven plekken op de startpagina bestaan afzonderlijke mappen onder `homepage/`: hero, heinz, detail, exterieur, interieur, techniek en filmcover. Via het dashboard kun je ook een bestaande foto kiezen, automatisch de eerste foto gebruiken of de originele foto herstellen. De oorspronkelijke hoofdfoto heeft geen zichtbaar kenteken. Kies daar alleen een afbeelding zonder zichtbaar kenteken.
+- JPG/JPEG, PNG, WebP en AVIF worden ondersteund; geen HEIC. Voor video is MP4 (H.264/AAC) aanbevolen; WebM, M4V en MOV worden ook geaccepteerd. Maximaal 24 MiB per bestand. Upload uitsluitend materiaal dat openbaar mag zijn.
+- Voor naamvolgorde kun je bestanden vooraf nummeren, bijvoorbeeld `010 - Voorkant.jpg` en `020 - Motor.jpg`. De handmatig opgeslagen volgorde heeft voorrang. Ongeordende nieuwe bestanden sluiten aan op de opgeslagen lijst.
+- Foto's en video's rechtstreeks uploaden of verwijderen werkt automatisch na Commit changes op main. Instellingen wijzigen: download in het dashboard `website.json`, upload het bestand naar [content](https://github.com/mariocarloschaves/Heinz/upload/main/content) en bevestig met **Commit changes**. Vercel publiceert de nieuwe versie. Geen API-sleutel of extra abonnement nodig.
+- Het dashboard is niet gelinkt vanaf de openbare website en is noindex, geen authenticatie. Alleen bevoegde GitHub-gebruikers kunnen wijzigingen publiceren. Verwijderde of verborgen bestanden kunnen in openbare GitHub-geschiedenis en oudere deployments nog bestaan.
 
 ## Media
 

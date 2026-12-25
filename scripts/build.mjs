@@ -2,15 +2,16 @@ import { readdir, mkdir, cp, rm, writeFile, stat, readFile, appendFile } from 'n
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
+import { albums, slots, textFields, visibilityFields } from './site-content.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const dist = path.join(root, 'dist');
 const maxBytes=24*1024*1024;
 const imageExt=/\.(jpe?g|png|webp|avif)$/i;
 const videoTypes={'.mp4':'video/mp4','.m4v':'video/mp4','.webm':'video/webm','.mov':'video/quicktime'};
 const escapeHtml=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-const captionFor=name=>name.slice(0,name.lastIndexOf('.')).replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
+const captionFor=name=>name.slice(0,name.lastIndexOf('.')).replace(/^\d{1,5}\s*[-_.]\s*/,'').replace(/[_-]+/g,' ').replace(/\s+/g,' ').trim();
 const photoGroup=caption=>/^Opel GT(?:\b|$)/i.test(caption)?'opel':'personal';
-const mediaURL=(dir,name)=>dir+'/'+encodeURIComponent(name);
+const mediaURL=(dir,name)=>dir+'/'+encodeURIComponent(name).replace(/'/g,'%27');
 async function files(dir){
   try{return (await readdir(path.join(root,dir),{withFileTypes:true})).filter(e=>e.isFile()&&!e.name.startsWith('.')).sort((a,b)=>a.name.localeCompare(b.name,'nl',{numeric:true}));}
   catch(e){if(e.code==='ENOENT')return [];throw e;}
@@ -22,7 +23,7 @@ async function permitted(source){
 }
 await rm(dist,{force:true,recursive:true});
 await mkdir(dist,{recursive:true});
-for(const file of ['styles.css','app.js']) await cp(path.join(root,file),path.join(dist,file));
+for(const file of ['styles.css','app.js','upload.html','dashboard.css','dashboard.js','handleiding.html']) await cp(path.join(root,file),path.join(dist,file));
 await cp(path.join(root,'assets'),path.join(dist,'assets'),{recursive:true});
 await mkdir(path.join(dist,'media'),{recursive:true});
 const partsDir=path.join(root,'media','parts');
@@ -34,65 +35,111 @@ const hash=createHash('sha256');
 for(const part of parts){const bytes=await readFile(path.join(partsDir,part)); hash.update(bytes); await appendFile(film,bytes);}
 if(hash.digest('hex')!=='6cf89a066d797c8aba06f9c1192b2777f38aa9ba39acedec790e3ce6a7cf1ad6') throw new Error('Filmfragmenten zijn gewijzigd of beschadigd.');
 if((await stat(film)).size!==73622688) throw new Error('Het filmbestand is onvolledig.');
-// File types are allowlisted; never copy scripts or linked files from owner folders.
-const media=[];
-for(const dir of ['photos','videos']){
+// Only known folders and media extensions are copied; owner input never becomes executable HTML.
+const settings={version:1,text:{},order:[],captions:{},homepage:{},visibility:{}};
+let configWarning='';
+let raw={};
+try{
+  const file=path.join(root,'content','website.json');
+  if((await stat(file)).size>1024*1024)throw Error('Instellingen zijn te groot');
+  raw=JSON.parse(await readFile(file,'utf8'));
+  if(!raw||raw.version!==1)throw Error('Onbekende versie');
+}catch(e){if(e.code!=='ENOENT'){configWarning='Instellingen konden niet worden gelezen. Standaardwaarden worden getoond.';console.warn(configWarning);}raw={};}
+const own=(o,k)=>o&&typeof o==='object'&&Object.hasOwn(o,k)?o[k]:undefined;
+const media=[],homeMedia=[];
+async function scan(dir,album,home=false,slot=null){
   await mkdir(path.join(dist,dir),{recursive:true});
   for(const entry of await files(dir)){
     const ext=path.extname(entry.name).toLowerCase();
-    const isPhoto=imageExt.test(entry.name)&&dir==='photos', mime=Object.hasOwn(videoTypes,ext)?videoTypes[ext]:null;
-    if(!isPhoto&&!mime)continue;
+    const isPhoto=imageExt.test(entry.name)&&!dir.startsWith('videos'),mime=Object.hasOwn(videoTypes,ext)?videoTypes[ext]:null;
+    if(!isPhoto&&(!mime||home))continue;
     const source=path.join(root,dir,entry.name);
     if(!await permitted(source))continue;
     await cp(source,path.join(dist,dir,entry.name));
-    const caption=captionFor(entry.name)||(isPhoto?'Opel GT foto':'Video van Heinz');
-    media.push({src:mediaURL(dir,entry.name),caption,type:isPhoto?'photo':'video',group:photoGroup(caption),...(isPhoto?{}:{mimeType:mime})});
+    const defaultCaption=captionFor(entry.name)||(isPhoto?'Opel GT foto':'Video van Heinz');
+    const src=mediaURL(dir,entry.name),custom=own(raw.captions,src);
+    if(typeof custom==='string'&&custom.trim()&&custom.length<=180)settings.captions[src]=custom.trim();
+    const classified=album||(/^(?:Opel GT)(?:\b|$)/i.test(defaultCaption)?'exterieur': /Heinz/i.test(defaultCaption)?'heinz':'overig');
+    const actualSlot=home?(slot||slots.find(s=>s.id===path.basename(entry.name,ext).toLowerCase())?.id||null):null;
+    const item={src,filename:entry.name,folder:dir,album:classified,slot:actualSlot,caption:settings.captions[src]||defaultCaption,defaultCaption,size:(await stat(source)).size,type:isPhoto?'photo':'video',group:album&&album!=='heinz'&&album!=='overig'?'opel':photoGroup(defaultCaption),...(isPhoto?{}:{mimeType:mime})};
+    (home?homeMedia:media).push(item);
   }
 }
-await writeFile(path.join(dist,'gallery.json'),JSON.stringify(media,null,2)+'\n');
-const cards=media.map(({src,caption,type,group,mimeType})=>{
-  const url=escapeHtml(src),label=escapeHtml(caption);
-  if(type==='video')return `<article class="owner-video-card" data-media-type="video" data-photo-group="${group}"><div class="owner-video-player"><video controls playsinline preload="none" aria-label="${label}"><source src="${url}" type="${mimeType}">Je browser ondersteunt deze video niet.</video><button class="owner-video-play" type="button" aria-label="Speel video af: ${label}"><span class="owner-play-icon" aria-hidden="true">▶</span><span>Bekijk video</span></button></div><div class="owner-video-info"><h4>${label}</h4><a href="${url}" download class="owner-video-download" aria-label="Download video: ${label}">Download</a></div><p class="owner-video-error" hidden>Deze video kan niet worden afgespeeld in je browser. Gebruik Download om hem te openen.</p></article>`;
-  return `<a class="gallery-card" data-media-type="photo" data-photo-group="${group}" href="${url}" data-lightbox="${url}" data-caption="${label}"><img src="${url}" alt="${label}" loading="lazy" decoding="async"><span>${label}</span></a>`;
-}).join('\n');
+for(const dir of ['photos','videos']){
+  await scan(dir,null);
+  for(const album of albums)await scan(dir+'/'+album.id,album.id);
+}
+await scan('homepage',null,true);
+for(const slot of slots)await scan('homepage/'+slot.id,slot.album||null,true,slot.id);
+const all=[...media,...homeMedia],byId=new Map(all.map(m=>[m.src,m]));
+const seen=new Set();
+for(const id of Array.isArray(raw.order)?raw.order:[])if(typeof id==='string'&&byId.has(id)&&!seen.has(id)){seen.add(id);settings.order.push(id);}
+const rank=new Map(settings.order.map((id,i)=>[id,i]));
+const natural=(a,b)=>a.filename.localeCompare(b.filename,'nl',{numeric:true})||a.src.localeCompare(b.src);
+const order=(a,b)=>(rank.get(a.src)??Infinity)-(rank.get(b.src)??Infinity)||natural(a,b);
+media.sort(order);homeMedia.sort(order);
+const fields=[];
+let html=await readFile(path.join(root,'index.html'),'utf8');
+html=html.replace(/<!-- edit:([A-Za-z0-9]+) -->([\s\S]*?)<!-- \/edit -->/g,(full,id,original)=>{
+  const field=textFields.find(f=>f.id===id);if(!field)return original;
+  const value=own(raw.text,id);
+  if(typeof value==='string'&&value.trim()&&value.length<=field.max&&value.trim()!==original)settings.text[id]=value.trim();
+  fields.push({...field,default:original,current:settings.text[id]||original});
+  return settings.text[id]?escapeHtml(settings.text[id]):original;
+});
+for(const f of visibilityFields){if(own(raw.visibility,f.id)===false)settings.visibility[f.id]=false;}
 const photoCount=media.filter(m=>m.type==='photo').length,videoCount=media.length-photoCount;
 const countText=(p,v)=>[p||!v?p+(p===1?' foto':" foto's"):'',v?v+(v===1?' video':" video's"):''].filter(Boolean).join(' · ');
-let html=(await readFile(path.join(root,'index.html'),'utf8'))
-  .replace('<!-- GALLERY_ITEMS -->',()=>cards)
-  .replace("<!-- GALLERY_COUNT -->0 foto's",countText(photoCount,videoCount))
-  .replace('data-gallery-empty="placeholder"',media.length?'hidden':'');
-// Personal homepage overrides are restricted to these seven slots. Original assets and film archive stay untouched.
-const slots={hero:'hero-car.webp',heinz:'portrait.webp',detail:'story-detail.webp',exterieur:'front.webp',interieur:'interior.webp',techniek:'engine.webp',filmcover:'hero.webp'};
-const overrides={};
-await mkdir(path.join(dist,'homepage'),{recursive:true});
-const homepageFiles=await files('homepage');
-for(const [slot,original] of Object.entries(slots)){
-  const matches=homepageFiles.filter(e=>imageExt.test(e.name)&&path.basename(e.name,path.extname(e.name)).toLowerCase()===slot);
-  if(matches.length>1){console.warn('Meerdere bestanden voor '+slot+'; standaardfoto blijft behouden. Bewaar één bestand per naam.');continue;}
-  if(matches.length!==1)continue;
-  const entry=matches[0],source=path.join(root,'homepage',entry.name);
-  if(!await permitted(source))continue;
-  const target=slot+path.extname(entry.name).toLowerCase();
-  await cp(source,path.join(dist,'homepage',target));
-  overrides[slot]={original:'assets/'+original,url:'homepage/'+target};
-}
+const cards=media.map(({src,caption,type,group,mimeType,album})=>{
+  const url=escapeHtml(src),label=escapeHtml(caption),attrs=`data-media-type="${type}" data-photo-group="${group}" data-album="${album}"`;
+  if(type==='video')return `<article class="owner-video-card" ${attrs}><div class="owner-video-player"><video controls playsinline preload="none" aria-label="${label}"><source src="${url}" type="${mimeType}">Je browser ondersteunt deze video niet.</video><button class="owner-video-play" type="button" aria-label="Speel video af: ${label}"><span class="owner-play-icon" aria-hidden="true">▶</span><span>Bekijk video</span></button></div><div class="owner-video-info"><h4>${label}</h4><a href="${url}" download class="owner-video-download">Download</a></div><p class="owner-video-error" hidden>Deze video kan niet worden afgespeeld in je browser. Gebruik Download om hem te openen.</p></article>`;
+  return `<a class="gallery-card" ${attrs} href="${url}" data-lightbox="${url}" data-caption="${label}"><img src="${url}" alt="${label}" loading="lazy" decoding="async"><span>${label}</span></a>`;
+}).join('\n');
+html=html.replace('<!-- GALLERY_ITEMS -->',()=>cards).replace("<!-- GALLERY_COUNT -->0 foto's",countText(photoCount,videoCount)).replace('data-gallery-empty="placeholder"',media.length?'hidden':'').replace('<!-- ALBUM_OPTIONS -->',albums.map(a=>`<option value="${a.id}">${a.label}</option>`).join(''));
 const archiveStart=html.indexOf('<section class="archive ');
 let front=html.slice(0,archiveStart),archive=html.slice(archiveStart);
-for(const [slot,{original,url}] of Object.entries(overrides)){
-  front=front.replaceAll(original,url);
-  if(slot==='hero'){
-    front=front.replace('class="hero" aria-labelledby','class="hero hero-photo-mode" aria-labelledby').replace('Opel GT 1972 · Visuele impressie','Opel GT 1972 · Eigen foto');
+const slotData=[];
+for(const slot of slots){
+  const folder=homeMedia.filter(m=>m.folder==='homepage/'+slot.id);
+  const legacy=homeMedia.filter(m=>m.folder==='homepage'&&m.slot===slot.id);
+  const automatic=folder[0]?.src||(legacy.length===1?legacy[0].src:null)||media.find(m=>m.type==='photo'&&slot.album&&m.album===slot.album&&m.folder!=='photos')?.src||slot.image;
+  const selected=own(raw.homepage,slot.id);
+  if(selected==='default'||selected==='auto'||(typeof selected==='string'&&byId.get(selected)?.type==='photo'))settings.homepage[slot.id]=selected;
+  const choice=settings.homepage[slot.id]||'auto';
+  const current=choice==='default'?slot.image:choice==='auto'?automatic:choice;
+  slotData.push({...slot,current,automatic});
+  if(current!==slot.image){
+    // Replace only in the front of the page, preserving every original archive image.
+    front=front.replaceAll(slot.image,escapeHtml(current));
+    if(slot.id==='hero')front=front.replace('class="hero" aria-labelledby','class="hero hero-photo-mode" aria-labelledby').replace('Opel GT 1972 · Visuele impressie','Opel GT 1972 · Eigen foto');
+    if(slot.id==='filmcover')front=front.replace('class="drive" aria-labelledby',`class="drive" style="background-image:url('${escapeHtml(current)}')" aria-labelledby`);
+    if(slot.album){
+      // Only the corresponding original category cover is now an owner photo.
+      const id={exterieur:'exterior',interieur:'interior',techniek:'engine'}[slot.id];
+      front=front.replace(new RegExp(`(<article id="view-${id}"[\\s\\S]*?<!-- EXHIBIT_[A-Z]+ -->)`),m=>m.replace(' · Filmbeeld"',' · Eigen foto"').replace('alt="Filmbeeld van ','alt="Foto van '));
+    }
   }
-  if(slot==='filmcover')front=front.replace('class="drive" aria-labelledby',`class="drive" style="background-image:url('${url}')" aria-labelledby`);
-  if(['exterieur','interieur','techniek'].includes(slot)){
-    front=front.replace(new RegExp(`(data-lightbox="${url}" data-caption="[^"]*) · Filmbeeld"`,'g'),'$1 · Eigen foto"');
-    front=front.replace(new RegExp(`(src="${url}" alt=")Filmbeeld van `,'g'),'$1Foto van ');
+  if(slot.album){
+    const list=[...media.filter(m=>m.type==='photo'&&m.album===slot.album),...folder].sort(order).filter(m=>m.src!==current);
+    const thumbs=list.map(m=>`<a class="exhibit-thumb" href="${escapeHtml(m.src)}" data-lightbox="${escapeHtml(m.src)}" data-caption="${escapeHtml(m.caption)}"><img src="${escapeHtml(m.src)}" alt="${escapeHtml(m.caption)}" loading="lazy" decoding="async"><span>${escapeHtml(m.caption)}</span></a>`).join('');
+    const marker={exterieur:'EXHIBIT_EXTERIOR',interieur:'EXHIBIT_INTERIOR',techniek:'EXHIBIT_ENGINE'}[slot.id];
+    front=front.replace(`<!-- ${marker} -->`,thumbs?`<div class="exhibit-album"><p>${list.length+1} foto’s · Bekijk de categorie</p><div class="exhibit-thumbnails">${thumbs}</div></div>`:'');
   }
 }
-if(['exterieur','interieur','techniek'].some(slot=>overrides[slot]))front=front.replace('Beelden uit de documentaire','Filmbeelden en eigen foto’s');
+if(slotData.some(s=>s.album&&s.current!==s.image))front=front.replace('Beelden uit de documentaire','Filmbeelden en eigen foto’s');
 html=front+archive;
+const sectionClasses={story:'story section-light',opel:'exhibit section-dark',drive:'drive',film:'film section-dark',archive:'archive section-light'};
+const navIds={story:'verhaal',opel:'opel',film:'film',archive:'archief'};
+for(const [id,cls] of Object.entries(sectionClasses))if(settings.visibility[id]===false){
+  html=html.replace(`<section class="${cls}"`,`<section hidden class="${cls}"`);
+  if(navIds[id])html=html.replace(new RegExp(`<a(?=[^>]*href="#${navIds[id]}")[^>]*>`,'g'),m=>m.replace('<a','<a hidden'));
+}
+for(const id of ['stills','production'])if(settings.visibility[id]===false)html=html.replace(`data-owner-section="${id}"`,`hidden data-owner-section="${id}"`);
 await writeFile(path.join(dist,'index.html'),html);
-let guide=await readFile(path.join(root,'upload.html'),'utf8');
-for(const [slot,{url}] of Object.entries(overrides))guide=guide.replace(new RegExp(`(data-preview-slot="${slot}" src=")[^"]+"`),'$1'+url+'"');
-await writeFile(path.join(dist,'upload.html'),guide);
-console.log(`Built: ${photoCount} photo(s), ${videoCount} video(s), ${Object.keys(overrides).length} homepage override(s).`);
+let guide=await readFile(path.join(root,'handleiding.html'),'utf8');
+for(const slot of slotData)guide=guide.replace(new RegExp(`(data-preview-slot="${slot.id}" src=")[^"]+"`),(_,a)=>a+escapeHtml(slot.current)+'"');
+await writeFile(path.join(dist,'handleiding.html'),guide);
+
+await writeFile(path.join(dist,'gallery.json'),JSON.stringify(media,null,2)+'\n');
+await writeFile(path.join(dist,'dashboard-data.json'),JSON.stringify({version:1,media,homeMedia,albums,slots:slotData,fields,visibilityFields,settings,configWarning},null,2)+'\n');
+console.log(`Built: ${photoCount} photos, ${videoCount} videos, ${homeMedia.length} homepage images, ${fields.length} text controls.`);
