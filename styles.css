@@ -402,3 +402,28 @@ html:not(.js) .exhibit-layout{grid-template-columns:1fr}
 @media(prefers-reduced-motion:reduce){.owner-play-icon{transition:none}}
 /* Owner albums and category photo strips */
 [hidden]{display:none!important}.exhibit-album{padding:14px 15px 26px;background:#1a201e}.exhibit-album>p{font-size:12px;margin:0 0 9px;color:#dfdacf}.exhibit-thumbnails{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 8px}.exhibit-thumb{display:block;min-width:120px;width:135px;color:#f4efe4;text-decoration:none;scroll-snap-align:start}.exhibit-view .exhibit-thumb img{width:100%;height:85px;aspect-ratio:3/2;object-fit:cover;transform:none!important;border-radius:4px}.exhibit-thumb span{display:block;font-size:12px;line-height:1.35;margin-top:5px;overflow-wrap:anywhere}.gallery-filters select{border:1px solid #c8c0ab;background:#fff;color:#161815;border-radius:4px;min-height:44px;padding:8px 12px;font:inherit;max-width:100%}.gallery-filters label{align-self:center;font-size:13px;font-weight:600}.gallery-card,.owner-video-card{min-width:0}.gallery-card span,.owner-video-info h4{overflow-wrap:anywhere}
+
+/* Heinz's authentic restoration journal: touch-friendly chapters and uncropped photographs. */
+.exhibit-layout{grid-template-columns: minmax(240px,320px) minmax(0,1fr);align-items:start}
+.timeline-select{display:grid;grid-template-columns:1fr;gap:8px;align-content:start}
+.timeline-select .exhibit-tab{min-height:80px;padding:10px;gap:12px}
+.timeline-select .exhibit-tab img{width:84px;height:65px;object-fit:cover}
+.timeline-select .exhibit-tab strong{font-size:clamp(13px,1.3vw,16px);line-height:1.28;overflow-wrap:anywhere}
+.timeline-select .exhibit-tab small{font-size:12px}
+.timeline-select .exhibit-tab:hover{transform:none}
+.timeline-stage{border-radius:8px;background:#1a211e}
+.timeline-stage .timeline-image{background:#0d100e;display:grid;place-items:center;min-height:160px}
+.timeline-stage .timeline-image img{width:100%;height:clamp(280px,44vw,570px);aspect-ratio:auto;object-fit:contain;transform:none!important;transition:none}
+.timeline-description{padding:clamp(15px,3vw,26px);border-top:1px solid #ffffff17}
+.timeline-description h3{font-size:clamp(25px,3.8vw,42px);line-height:1.08;letter-spacing:-.043em;margin:9px 0}
+.timeline-description>p:last-child{color:#c1c6b8;max-width:640px;line-height:1.6;font-size:15px}
+.timeline-empty{padding:35px;color:#c1c6b8}.timeline-noimage{display:grid;place-items:center;width:84px;height:65px;border:1px solid #5b6258;border-radius:4px;font-size:11px;text-align:center;color:#ddd}
+.timeline-video-links{padding:0 18px 20px;display:grid;gap:8px}.timeline-video-link{display:block;padding:12px;border:1px solid #5c6456;border-radius:5px;color:#f5eace}
+.hero-photo-mode .hero-car{aspect-ratio:1600/1201;max-height:none;object-fit:contain;background:#171d19}
+.hero-photo-mode .car-layer{width:min(55%,850px);right:4%;bottom:16%;max-height:none;box-shadow:0 26px 80px #0007}
+.hero-photo-mode .hero-year{display:none}
+@media(min-width:761px){.hero-photo-mode .car-layer{bottom:17%;width:min(54%,calc((100vh - 180px) * 1.33),850px)}}
+@media(max-width:760px){.exhibit-layout{grid-template-columns:minmax(0,1fr)}.timeline-select{grid-row:1;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}.timeline-select .exhibit-tab{flex-direction:row;align-items:center;padding:7px;min-height:70px;gap:7px}.timeline-select .exhibit-tab img{width:56px;height:48px}.timeline-select .exhibit-tab strong{font-size:12px}.timeline-select .exhibit-tab small{display:block;margin-top:3px;font-size:10px}.timeline-stage .timeline-image img{height:clamp(250px,90vw,540px)}.hero-photo-mode .hero-set{aspect-ratio:4/3;height:auto;margin:15px 0 5px}.hero-photo-mode .car-layer{width:calc(100% - var(--pad)*2);right:var(--pad);bottom:4%;top:auto}.hero-photo-mode .hero-car{aspect-ratio:1600/1201}}
+@media(max-width:360px){.timeline-select .exhibit-tab img{width:43px;height:43px}.timeline-select .exhibit-tab strong{font-size:11px}}
+html:not(.js) .timeline-stage .exhibit-view{display:block;border-bottom:1px solid #ffffff22}
+.timeline-stage{scroll-margin-top:90px}.exhibit .section-head h2{overflow-wrap:anywhere}.timeline-select button{cursor:pointer}

@@ -7,7 +7,8 @@ function button(label,fn,cls='button secondary'){const b=el('button',cls,label);
 function option(value,label){const o=el('option','',label);o.value=value;return o}
 let data,settings,byId,ids,initial,dirty=false,page=1;
 const pageSize=18;
-const natural=(a,b)=>a.filename.localeCompare(b.filename,'nl',{numeric:true})||a.src.localeCompare(b.src);
+const albumRank=m=>{const i=data.albums.findIndex(a=>a.id===m.album);return i<0?99:i};
+const natural=(a,b)=>albumRank(a)-albumRank(b)||a.filename.localeCompare(b.filename,'nl',{numeric:true})||a.src.localeCompare(b.src);
 const fmtSize=n=>n<1024*1024?Math.round(n/1024)+' KB':(n/(1024*1024)).toFixed(1)+' MB';
 const caption=m=>Object.hasOwn(settings.captions,m.src)?settings.captions[m.src]:m.defaultCaption;
 const folderUrl=(verb,folder)=>repo+'/'+verb+'/main/'+folder;
@@ -22,10 +23,10 @@ function renderAlbums(){
   const grid=$('#album-grid');grid.replaceChildren();
   for(const a of data.albums){
     const files=data.media.filter(m=>m.album===a.id),photo=files.find(m=>m.type==='photo'),p=files.filter(m=>m.type==='photo').length;
-    const card=el('article','album-card'),im=el('img');im.src=photo?.src||a.image;im.alt=a.label;im.loading='lazy';
+    const card=el('article','album-card'),im=el('img');const current=data.slots.find(s=>s.album===a.id)?.current||photo?.src||a.image;if(current)im.src=current;else im.hidden=true;im.alt=a.label;im.loading='lazy';
     const body=el('div','album-body');body.append(el('h3','',a.label),el('p','',a.description),el('div','counts',p+' foto’s · '+(files.length-p)+' video’s'));
-    const actions=el('div','album-actions');actions.append(link('Foto’s uploaden ↗',folderUrl('upload','photos/'+a.id),'button gold'),link('Video’s uploaden ↗',folderUrl('upload','videos/'+a.id)));
-    const manage=el('a','','Bekijk & orden bestanden →');manage.href='#bestanden';manage.onclick=()=>{$('#album-select').value=a.id;$('#type-select').value='all';$('#search').value='';page=1;renderList()};actions.append(manage);body.append(actions);card.append(im,body);grid.append(card);
+    const actions=el('div','album-actions');actions.append(link('Foto’s uploaden',folderUrl('upload','photos/'+a.id),'button gold'),link('Video’s uploaden',folderUrl('upload','videos/'+a.id)));
+    const manage=el('a','','Bekijk & orden bestanden');manage.href='#bestanden';manage.onclick=()=>{$('#album-select').value=a.id;$('#type-select').value='all';$('#search').value='';page=1;renderList()};actions.append(manage);body.append(actions);card.append(im,body);grid.append(card);
   }
 }
 function filtered(){
@@ -47,30 +48,31 @@ function renderList(){
     const index=(page-1)*pageSize+i,row=el('article','media-row'),thumb=link('',m.src,'media-thumb');thumb.setAttribute('aria-label','Open '+m.filename);
     if(m.type==='photo'){const img=el('img','media-thumb');img.src=m.src;img.alt=caption(m);img.loading='lazy';thumb.append(img)}else thumb.textContent='▶ Video';
     const info=el('div','media-info');info.append(el('small','',m.folder+' / '+m.filename+' · '+fmtSize(m.size)));
-    const label=el('label','','Bijschrift');const input=el('input');input.type='text';input.maxLength=180;input.value=caption(m);input.addEventListener('change',()=>{const v=input.value.trim();if(v&&v!==m.defaultCaption)settings.captions[m.src]=v;else delete settings.captions[m.src];input.value=caption(m);mark()});label.append(input);info.append(label,link('Bestand op GitHub (wijzigen/verwijderen) ↗',repo+'/blob/main/'+m.src,''));
+    const label=el('label','','Bijschrift');const input=el('input');input.type='text';input.maxLength=180;input.value=caption(m);input.addEventListener('change',()=>{const v=input.value.trim();if(v&&v!==m.defaultCaption)settings.captions[m.src]=v;else delete settings.captions[m.src];input.value=caption(m);mark()});label.append(input);info.append(label,link('Bestand op GitHub (wijzigen/verwijderen)',repo+'/blob/main/'+m.src,''));
     const controls=el('div','move'),up=button('↑',()=>move(m.src,index-1,visible),''),down=button('↓',()=>move(m.src,index+1,visible),'');
     up.disabled=index===0;down.disabled=index===visible.length-1;up.setAttribute('aria-label','Verplaats omhoog: '+m.filename);down.setAttribute('aria-label','Verplaats omlaag: '+m.filename);
     const position=el('input');position.type='number';position.min=1;position.max=visible.length;position.value=index+1;position.id='position-'+encodeURIComponent(m.src);position.setAttribute('aria-label','Positie van '+m.filename);position.addEventListener('change',()=>{const target=Number(position.value)-1;if(Number.isInteger(target)&&target>=0&&target<visible.length)move(m.src,target,visible);else position.value=index+1});
     controls.append(up,position,down);row.append(thumb,info,controls);list.append(row);
   }
-  if(pages>1){const prev=button('← Vorige',()=>{page--;renderList()}),next=button('Volgende →',()=>{page++;renderList()});prev.disabled=page===1;next.disabled=page===pages;pagination.append(prev,el('span','',page+' / '+pages),next)}
+  if(pages>1){const prev=button('Vorige',()=>{page--;renderList()}),next=button('Volgende',()=>{page++;renderList()});prev.disabled=page===1;next.disabled=page===pages;pagination.append(prev,el('span','',page+' / '+pages),next)}
 }
 function autoFor(slot){
-  const ordered=orderedMedia(),folder=ordered.filter(m=>m.folder==='homepage/'+slot.id),legacy=ordered.filter(m=>m.folder==='homepage'&&m.slot===slot.id);
-  return folder[0]?.src||(legacy.length===1?legacy[0].src:null)||ordered.find(m=>m.type==='photo'&&slot.album&&m.album===slot.album&&m.folder!=='photos'&&!m.folder.startsWith('homepage'))?.src||slot.image;
+  const ordered=orderedMedia(),folder=ordered.filter(m=>m.folder==='homepage/'+slot.id),oldFolder=ordered.filter(m=>slot.legacy&&m.folder==='homepage/'+slot.legacy),legacy=ordered.filter(m=>m.folder==='homepage'&&m.slot===slot.id);
+  const chapter=ordered.filter(m=>m.type==='photo'&&slot.album&&m.album===slot.album&&!m.folder.startsWith('homepage'));
+  return folder[0]?.src||oldFolder[0]?.src||(legacy.length===1?legacy[0].src:null)||chapter.find(m=>m.folder==='photos/'+slot.album)?.src||chapter[0]?.src||slot.image;
 }
 function renderHome(){
   const grid=$('#home-grid');grid.replaceChildren();
   for(const slot of data.slots){
     const card=el('article','home-card'),im=el('img');im.alt=slot.label;im.loading='lazy';
     const body=el('div','home-body');body.append(el('h3','',slot.label),el('p','',slot.description));
-    const label=el('label','','Welke foto moet hier staan?'),select=el('select');select.append(option('auto','Automatisch (eerste foto uit de map)'),option('default','Originele foto herstellen'));
+    const label=el('label','','Welke foto moet hier staan?'),select=el('select');select.append(option('auto','Automatisch (eerste foto uit de map)'));if(slot.image)select.append(option('default','Originele foto herstellen'));
     const photos=orderedMedia().filter(m=>m.type==='photo');for(const m of photos.filter(m=>m.folder==='homepage/'+slot.id))select.append(option(m.src,'Deze map · '+caption(m)));
     for(const m of photos.filter(m=>m.folder!=='homepage/'+slot.id))select.append(option(m.src,(m.folder.startsWith('homepage')?'Startpagina':'Album '+(data.albums.find(a=>a.id===m.album)?.label||''))+' · '+caption(m)));
     select.value=settings.homepage[slot.id]||'auto';if(!select.value)select.value='auto';
-    function preview(){im.src=select.value==='auto'?autoFor(slot):select.value==='default'?slot.image:select.value;im.style.objectFit=slot.id==='hero'&&im.getAttribute('src')===slot.image?'contain':'cover'}
+    function preview(){const chosen=select.value==='auto'?autoFor(slot):select.value==='default'?slot.image:select.value;if(chosen){im.hidden=false;im.src=chosen}else{im.hidden=true;im.removeAttribute('src')}im.style.objectFit='contain'}
     select.addEventListener('change',()=>{if(select.value==='auto')delete settings.homepage[slot.id];else settings.homepage[slot.id]=select.value;preview();mark()});
-    label.append(select);body.append(label,link('Foto’s uploaden naar deze plek ↗',folderUrl('upload','homepage/'+slot.id),'button gold'));card.append(im,body);grid.append(card);preview();
+    label.append(select);body.append(label,link('Foto’s uploaden naar deze plek',folderUrl('upload','homepage/'+slot.id),'button gold'));card.append(im,body);grid.append(card);preview();
   }
 }
 function renderTexts(){
@@ -95,7 +97,7 @@ async function init(){
   try{
     const response=await fetch('dashboard-data.json',{cache:'no-store'});if(!response.ok)throw Error('HTTP '+response.status);data=await response.json();if(data.version!==1)throw Error('Ongeldige versie');
     settings=structuredClone(data.settings);initial=JSON.stringify(settings);byId=new Map([...data.media,...data.homeMedia].map(m=>[m.src,m]));const explicit=settings.order.filter(id=>byId.has(id));const used=new Set(explicit);ids=[...explicit,...Array.from(byId.values()).filter(m=>!used.has(m.src)).sort(natural).map(m=>m.src)];
-    $('#stat-photos').textContent=data.media.filter(m=>m.type==='photo').length;$('#stat-videos').textContent=data.media.filter(m=>m.type==='video').length;
+    $('#stat-photos').textContent=data.media.filter(m=>m.type==='photo').length;$('#stat-videos').textContent=data.media.filter(m=>m.type==='video').length;$('#stat-albums').textContent=data.albums.length;$('#stat-slots').textContent=data.slots.length;const hero=data.slots.find(s=>s.id==='hero');if(hero?.current)$('#dashboard-hero').src=hero.current;
     $('#load-status').textContent=data.configWarning||'Actuele websitegegevens geladen. Upload eerst je bestanden en vernieuw daarna deze pagina voordat je gaat ordenen.';if(!data.configWarning)$('#load-status').classList.add('ok');
     for(const a of data.albums)$('#album-select').append(option(a.id,a.label));
     for(const selector of ['#album-select','#type-select','#search'])$(selector).addEventListener(selector==='#search'?'input':'change',()=>{page=1;renderList()});

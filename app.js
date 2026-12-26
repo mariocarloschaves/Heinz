@@ -43,8 +43,8 @@ function chooseView(key,focus=false){
   tabs.forEach(tab=>{const yes=tab.dataset.view===key;tab.classList.toggle('active',yes);tab.setAttribute('aria-selected',String(yes));tab.tabIndex=yes?0:-1;if(yes&&focus)tab.focus()});
   panels.forEach(panel=>{const yes=panel.dataset.panel===key;panel.classList.toggle('active',yes);panel.setAttribute('role','tabpanel');panel.setAttribute('aria-labelledby','tab-'+panel.dataset.panel);panel.setAttribute('aria-hidden',String(!yes))});
 }
-chooseView('exterior');
-tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>chooseView(tab.dataset.view));tab.addEventListener('keydown',e=>{let target;if(e.key==='ArrowRight'||e.key==='ArrowDown')target=(i+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')target=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')target=0;else if(e.key==='End')target=tabs.length-1;else return;e.preventDefault();chooseView(tabs[target].dataset.view,true)})});
+if(tabs.length)chooseView(tabs[0].dataset.view);
+tabs.forEach((tab,i)=>{tab.addEventListener('click',()=>{chooseView(tab.dataset.view);if(matchMedia('(max-width:760px)').matches)exhibit.scrollIntoView({block:'start',behavior:reduce.matches?'auto':'smooth'})});tab.addEventListener('keydown',e=>{let target;if(e.key==='ArrowRight'||e.key==='ArrowDown')target=(i+1)%tabs.length;else if(e.key==='ArrowLeft'||e.key==='ArrowUp')target=(i-1+tabs.length)%tabs.length;else if(e.key==='Home')target=0;else if(e.key==='End')target=tabs.length-1;else return;e.preventDefault();chooseView(tabs[target].dataset.view,true)})});
 const drive=$('#drive-video'),motion=$('#motion-toggle'),motionLabel=$('#motion-label'),motionSymbol=motion.querySelector('.motion-symbol');
 let wantsMotion=!reduce.matches&&!navigator.connection?.saveData, motionInView=false;
 function motionUI(playing){motionLabel.textContent=playing?'Beweging pauzeren':'Beweging afspelen';motionSymbol.textContent=playing?'Ⅱ':'▶';motion.setAttribute('aria-pressed',String(playing));motion.setAttribute('aria-label',playing?'Pauzeer het stille filmfragment':'Speel het stille filmfragment af')}
